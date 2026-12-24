@@ -21,3 +21,7 @@ The "Open from Drive" button is hidden until you set it up. Visitors are asked f
 ## Third party
 
 [PDF.js](https://github.com/mozilla/pdf.js) 3.11.174 (Apache License 2.0), loaded from cdnjs. `cmaps.json` repackages the character maps shipped with PDF.js (from Adobe, BSD license; see `CMAPS-LICENSE`).
+
+## License
+
+All rights reserved. Free to use for your own work; copying, modifying or redistributing the code needs permission. See [LICENSE](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.md).

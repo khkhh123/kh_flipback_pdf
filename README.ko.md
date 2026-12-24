@@ -21,3 +21,7 @@
 ## 사용한 오픈소스
 
 [PDF.js](https://github.com/mozilla/pdf.js) 3.11.174 (Apache License 2.0, cdnjs에서 불러옴). `cmaps.json`은 PDF.js에 포함된 문자 매핑(Adobe, BSD 라이선스, `CMAPS-LICENSE` 참고)을 묶은 파일입니다.
+
+## 라이선스
+
+모든 권리 보유. 자신의 작업에는 무료로 쓸 수 있고, 코드를 복제·수정·재배포하려면 허락이 필요합니다. [LICENSE](LICENSE)와 [외부 구성 요소 고지](THIRD-PARTY-NOTICES.md)를 참고하세요.
