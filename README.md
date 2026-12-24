@@ -6,6 +6,8 @@ A PDF viewer that skims like a printed paper. Hold **Space** and move the mouse 
 
 - Runs in the browser. PDFs are never uploaded; the last file and your place are kept only in your own browser.
 - One page, two pages, fit width, zoom, finger bookmarks (`F`, then hold `1`–`9`).
+- Zoomed in, hold Space and move up or down to look elsewhere on the page. Your zoom is kept; add Shift to see the whole page.
+- Sticky notes: drag the note pad onto a page, or onto a page in the bottom strip. Notes stay in your browser only and are not written into the PDF. Use the copy button to take them out.
 - Korean and English.
 
 ## Google Drive (optional)
