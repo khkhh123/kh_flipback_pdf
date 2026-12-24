@@ -51,16 +51,19 @@ body.drag #wrap::after{content:attr(data-drop);position:absolute;inset:10px;bord
 footer{background:var(--bar);padding:4px 16px 8px}
 #info{display:flex;justify-content:space-between;gap:12px;color:var(--dim);font-size:13px;white-space:nowrap}#info b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
 #info{align-items:center}#hint{margin-left:auto}#pad{min-height:28px;border:0;border-radius:2px;background:#ffe066;color:#2b2500;font-weight:600;box-shadow:2px 2px 0 #e0bd33,4px 4px 0 #c9a51f;cursor:grab;touch-action:none;margin:2px 6px 6px 4px}#ncopy{min-height:28px}
-.note{position:absolute;width:150px;height:104px;background:linear-gradient(#ffe066,#ffec99 30%);color:#2b2500;box-shadow:1px 3px 7px #0005;transform:rotate(var(--r,-3deg));transform-origin:50% 100%;cursor:grab;touch-action:none;z-index:2;transition:width .14s .08s,height .14s .08s,transform .14s .08s}
-.note textarea{display:block;width:100%;height:100%;border:0;resize:none;overflow:hidden;background:none;color:inherit;font:inherit;font-size:14px;line-height:1.35;padding:7px 8px;outline:0;pointer-events:none}.note textarea::placeholder{color:#7a6a1e;opacity:1}
+.note{position:absolute;width:124px;height:84px;background:linear-gradient(#ffe066,#ffec99 30%);color:#2b2500;box-shadow:1px 3px 7px #0005;transform:rotate(var(--r,-3deg));transform-origin:50% 100%;cursor:grab;touch-action:none;z-index:2;transition:width .14s .08s,height .14s .08s,transform .14s .08s}
+.note textarea{display:block;width:100%;height:100%;border:0;resize:none;overflow:hidden;background:none;color:inherit;font:inherit;font-size:13px;line-height:1.35;padding:7px 8px;outline:0;pointer-events:none}.note textarea::placeholder{color:#7a6a1e;opacity:1}
 .note.ed{cursor:auto}.note.ed textarea{pointer-events:auto;overflow:auto;padding-right:26px}
 .note button{position:absolute;top:0;right:0;border:0;min-height:26px;min-width:26px;padding:0;color:#2b2500;display:none}.note:hover button,.note.ed button{display:block}
 .note.ed{transform:none;z-index:9;transition-delay:0s}.note.lift{opacity:.35}
 #dock{position:relative}#dock.has{padding-top:40px}
 #tabs{position:absolute;left:0;right:0;bottom:12px;height:0;z-index:2;clip-path:inset(-400px -40px 0 -40px)}
-#tabs .note{bottom:-6px;width:92px;height:72px}#tabs .note textarea{font-size:13px;line-height:1.25;padding:5px 6px}
-#tabs .note:hover,#tabs .note.ed{width:190px;height:130px;transform:none;z-index:8}#tabs .note.ed{z-index:9}#tabs .note:hover textarea,#tabs .note.ed textarea{font-size:14px;line-height:1.35;padding:7px 26px 10px 8px}
-#ghost{position:fixed;width:56px;height:52px;background:#ffe066;box-shadow:0 5px 12px #0006;transform:translate(-50%,-50%) rotate(-3deg);pointer-events:none;z-index:9}
+#tabs .note{bottom:-6px;width:var(--w);height:70px;transform:translateX(-50%) rotate(var(--r))}
+#tabs .note textarea{writing-mode:vertical-rl;font-size:13px;line-height:15px;padding:5px calc((var(--w) - var(--l)*15px)/2)}
+#tabs .note:hover,#tabs .note.ed{width:150px;height:92px;transform:translateX(calc(-50% + var(--sx)));z-index:8}#tabs .note.ed{z-index:9}
+#tabs .note:hover textarea,#tabs .note.ed textarea{writing-mode:horizontal-tb;line-height:1.35;padding:6px 24px 8px 7px}
+#tabs .note.lift{pointer-events:none}
+#ghost{position:fixed;width:26px;height:56px;background:#ffe066;box-shadow:0 5px 12px #0006;transform:translate(-50%,-50%) rotate(-3deg);pointer-events:none;z-index:9}
 #hint{overflow:hidden;text-overflow:ellipsis}
 #strip{position:relative;height:32px;display:flex;align-items:flex-end;cursor:pointer;touch-action:none;user-select:none}
 #strip i{flex:1;height:14px;border-right:1px solid var(--bar);background:var(--line);position:relative}
@@ -259,10 +262,12 @@ function putNotes(){
   const box=$('notes');if(drag){box.style.visibility=shown===cur&&!hold?'':'hidden';return}box.style.visibility='';
   const{ps,s,d}=layout(shown),base=':'+nver+':'+lang+':'+docKey,k=ps.join()+base,list=notes.filter(n=>!n.s&&ps.includes(n.p)),tabs=notes.filter(n=>n.s);
   if(k!==nkey){nkey=k;box.replaceChildren(...list.map((n,i)=>noteEl(n,i%2?2:-3)))}
-  if(base!==tkey){tkey=base;$('tabs').replaceChildren(...tabs.map(n=>noteEl(n,[-8,6,-5,9][tabs.filter(m=>m.p===n.p).indexOf(n)%4])));$('dock').classList.toggle('has',!!tabs.length)}
+  if(base!==tkey){tkey=base;$('tabs').replaceChildren(...tabs.map(n=>noteEl(n,[-6,5,-4,7][tabs.filter(m=>m.p===n.p).indexOf(n)%4])));$('dock').classList.toggle('has',!!tabs.length)}
   const W=cv.width/d,H=cv.height/d,side=Math.max(0,(desk.clientWidth-W)/2-6),tw=$('tabs').clientWidth;
-  for(const n of list){const e=els.get(n),x0=ps.length>1&&n.p===ps[1]?src.sizes[ps[0]][0]*s:0;e.style.left=Math.max(0,Math.min(x0+n.x*src.sizes[n.p][0]*s,W+side-156))+'px';e.style.top=clamp(n.y*src.sizes[n.p][1]*s,0,Math.max(0,H-108))+'px'}
-  for(const n of tabs){const c=(n.p+.5)/src.n*tw+tabs.filter(m=>m.p===n.p).indexOf(n)*18,e=els.get(n).style;if(c<tw-196){e.left=Math.max(0,c-40)+'px';e.right=''}else{e.left='';e.right=Math.max(0,tw-c-52)+'px'}}}
+  for(const n of list){const e=els.get(n),x0=ps.length>1&&n.p===ps[1]?src.sizes[ps[0]][0]*s:0;e.style.left=Math.max(0,Math.min(x0+n.x*src.sizes[n.p][0]*s,W+side-130))+'px';e.style.top=clamp(n.y*src.sizes[n.p][1]*s,0,Math.max(0,H-88))+'px'}
+  /* 폭은 항상 한 쪽 칸보다 좁게 */
+  const cell=tw/src.n,w=clamp(cell*.7,6,34);
+  for(const n of tabs){const k=tabs.filter(m=>m.p===n.p).indexOf(n)%4,c=(n.p+.5)*cell+[0,.14,-.14,.07][k]*cell,e=els.get(n).style;e.left=c+'px';e.bottom=k*7-6+'px';e.setProperty('--w',w+'px');e.setProperty('--l',Math.max(1,Math.floor((w-2)/15)));e.setProperty('--sx',clamp(c,75,tw-75)-c+'px')}}
 function dragNote(e,n,tap){
   if(hold||e.button)return;e.preventDefault();document.activeElement?.blur?.();const x0=e.clientX,y0=e.clientY,el=e.currentTarget,g=document.createElement('div');let moved=false;g.id='ghost';el.setPointerCapture(e.pointerId);
   const over=(x,y)=>{const r=strip.getBoundingClientRect();return y>r.top-24&&x>=r.left&&x<=r.right};
@@ -277,7 +282,7 @@ function dragNote(e,n,tap){
     if(over(e.clientX,e.clientY))return add({p:at(e.clientX),s:1});
     const r=cv.getBoundingClientRect(),b=desk.getBoundingClientRect(),{ps,s}=layout(cur);if(e.clientY<b.top||e.clientY>b.bottom||e.clientX<r.left-60||e.clientX>r.right+60)return no();
     let x=(e.clientX-r.left)/s,p=ps[0];if(ps.length>1&&x>src.sizes[p][0]){x-=src.sizes[p][0];p=ps[1]}
-    add({p,s:0,x:clamp((x-60/s)/src.sizes[p][0],0,1),y:clamp((e.clientY-r.top-30)/s/src.sizes[p][1],0,1)})};
+    add({p,s:0,x:clamp((x-50/s)/src.sizes[p][0],0,1),y:clamp((e.clientY-r.top-30)/s/src.sizes[p][1],0,1)})};
   el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',no)}
 $('pad').onpointerdown=e=>dragNote(e,null);$('pad').onkeydown=e=>{if(e.code==='Enter'){e.preventDefault();e.stopPropagation();const m={t:'',p:cur,s:1};notes.push(m);changed();write(m)}};
 $('ncopy').onclick=()=>navigator.clipboard.writeText($('name').textContent+'\n'+[...notes].filter(n=>n.t.trim()).sort((a,b)=>a.p-b.p||a.y-b.y).map(n=>`\n[${t('pg')(n.p+1)}] ${n.t.trim()}`).join('\n')).then(()=>say(t('copied')),()=>say(t('nocopy')));
