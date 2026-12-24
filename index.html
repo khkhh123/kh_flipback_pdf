@@ -21,6 +21,7 @@ header{display:flex;gap:8px;align-items:center;padding:7px 16px;background:var(-
 h1{font-size:15px;font-weight:600;margin:0;flex:1 1 120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #modes,#zoom{display:flex}#modes button,#zoom button{border-radius:0;margin-left:-1px}#modes button:first-child,#zoom button:first-child{border-radius:6px 0 0 6px}#modes button:last-child,#zoom button:last-child{border-radius:0 6px 6px 0}#z-fit{min-width:62px;padding:0 6px}
 #open{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#1d1c1b);font-weight:600}
+@media(max-width:900px){header{gap:4px;padding:5px 8px}header h1{flex:1 1 100%;font-size:13px}header button{padding:0 8px;font-size:13px;min-height:32px}#z-fit{min-width:48px}#open{margin-left:auto}}
 </style>
 <header><h1 id="name"></h1>
 <div id="modes"><button id="m-one" data-m="one" data-t="one"></button><button id="m-two" data-m="two" data-t="two"></button><button id="m-width" data-m="width" data-t="width"></button></div>
@@ -28,7 +29,7 @@ h1{font-size:15px;font-weight:600;margin:0;flex:1 1 120px;overflow:hidden;text-o
 <button id="mark" data-t="mark"></button><button id="full" data-t="full"></button><button id="help" data-t="help"></button><button id="lang">EN</button><button id="gdrive" data-t="drive" hidden></button><button id="open" data-t="open"></button>
 <input id="file" type="file" accept="application/pdf,.pdf" hidden></header>
 <style>
-#desk{flex:1;position:relative;overflow:auto;scrollbar-gutter:stable both-edges;display:flex;padding:14px 32px;outline:0}
+#desk{flex:1;position:relative;overflow:auto;scrollbar-gutter:stable both-edges;display:flex;padding:14px 32px;outline:0}@media(max-width:900px){#tabs .note:hover,#tabs .note.ed{max-width:60vw}}
 #desk.hold{cursor:ew-resize}#desk.big{cursor:grab}#desk.big.hold{cursor:move}
 #book{margin:auto;position:relative;flex:none}
 #lens{position:absolute;pointer-events:none}#page{display:block;background:#fff;box-shadow:0 2px 10px #0004}
