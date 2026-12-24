@@ -38,7 +38,7 @@ h1{font-size:15px;font-weight:600;margin:0;flex:1 1 120px;overflow:hidden;text-o
 #tip,#drive{position:absolute;inset:0;margin:auto;width:min(520px,calc(100% - 32px));height:max-content;max-height:calc(100% - 20px);overflow:auto;background:var(--bar);border-radius:10px;padding:22px 24px;box-shadow:0 10px 40px #0006;z-index:3}
 #tip h2,#drive h2{margin:0 0 6px;font-size:22px;line-height:1.25}#tip p{margin:0 0 14px;color:var(--dim)}
 #drive input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit}
-#files{margin:10px 0;max-height:320px;overflow:auto}#files button{display:block;width:100%;min-height:44px;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;overflow:hidden;text-overflow:ellipsis}#files button:hover{background:var(--bg)}#files p{color:var(--dim)}
+#files{margin:10px 0;max-height:320px;overflow:auto}#files button{display:block;width:100%;min-height:44px;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;overflow:hidden;text-overflow:ellipsis}#files button:hover{background:var(--bg)}#files p{color:var(--dim)}#files b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;line-height:1.35;white-space:normal}#files small{display:block;font-size:13px;color:var(--dim);overflow:hidden;text-overflow:ellipsis}#files button{padding:8px 6px}.dl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:var(--hot);color:light-dark(#fff,#1d1c1b);font-weight:600;text-decoration:none}
 dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 14px;margin:0 0 18px}dt{font-weight:600}dd{margin:0}
 #msg{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--ink);color:var(--bar);border-radius:6px;padding:7px 14px;z-index:4;max-width:90%}
 #wrap{flex:1;position:relative;display:flex;min-height:0}
@@ -84,7 +84,7 @@ demo:['연습용 문서','Practice document'],demoP:['Fig. 3은 13쪽에 있습�
 tipH:['Space를 누른 채 마우스를 좌우로','Hold Space, move the mouse sideways'],tipP:['뒤에 열린 연습용 문서로 바로 해볼 수 있습니다. PDF는 이 창에 끌어다 놓으면 열리고, 서버로 올라가지 않습니다.','Try it on the practice document behind this card. Drop a PDF on this window to open it. It is never uploaded.'],close:['닫고 해보기','Close and try'],dclose:['닫기','Close'],drop:['여기에 놓으면 열립니다','Drop to open'],
 home:[p=>`놓으면 ${p}쪽으로, 클릭하면 여기에 머묾`,p=>`Release: back to ${p}. Click: stay here`],prep:[(a,b)=>`페이지 준비 중 ${a}/${b}`,(a,b)=>`Preparing pages ${a}/${b}`],back:[p=>`Backspace: ${p}쪽으로 돌아가기`,p=>`Backspace: return to page ${p}`],idle:['Space를 누른 채 좌우로 움직이면 훑어보기','Hold Space and move sideways to skim'],
 nine:['손가락은 9개까지 끼울 수 있습니다.','You can keep up to 9 fingers.'],opening:['여는 중…','Opening…'],pw:['암호가 걸린 PDF는 열 수 없습니다. 암호를 푼 파일로 다시 열어주세요.','This PDF has a password. Open an unlocked copy.'],lib:['PDF 엔진을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어주세요.','The PDF engine did not load. Check your connection and open the file again.'],bad:['이 파일을 열 수 없습니다. 손상되지 않은 PDF인지 확인해주세요.','This file could not be opened. Check that it is an undamaged PDF.'],memo:['메모','Note'],memoTip:['쪽 위나 아래 띠로 끌어다 놓기','Drag onto a page or the strip'],copyN:[n=>`메모 ${n}개 복사`,n=>`Copy ${n} notes`],copied:['메모를 복사했습니다.','Notes copied.'],nocopy:['복사하지 못했습니다.','Could not copy.'],gone:['메모를 지웠습니다.','Note deleted.'],undo:['되돌리기','Undo'],nosave:['메모를 저장하지 못했습니다. 브라우저 저장 공간을 확인해주세요.','Notes could not be saved. Check browser storage.'],ph:['메모','Note'],pg:[p=>`${p}쪽`,p=>`Page ${p}`],nofull:['여기서는 전체 화면을 쓸 수 없습니다.','Full screen is not available here.'],
-q:['파일 이름으로 찾고 Enter','File name, then Enter'],listing:['목록을 불러오는 중…','Loading files…'],none:['맞는 PDF가 없습니다.','No matching PDFs.'],derr:['Drive에 연결하지 못했습니다. Claude에 Google Drive가 연결되어 있고 접근을 허용했는지 확인해주세요.','Could not reach Drive. Check that Google Drive is connected and allowed.'],dbig:['Drive에서 이 파일을 받지 못했습니다. 큰 파일은 PC로 내려받은 뒤 끌어다 놓아주세요.','Drive did not return this file. For large files, download it and drop it here.']};
+q:['논문 제목, 내용, 파일 이름으로 찾고 Enter','Title, text or file name, then Enter'],listing:['목록을 불러오는 중…','Loading files…'],none:['맞는 PDF가 없습니다.','No matching PDFs.'],big:['이 파일은 커서 바로 가져올 수 없습니다. 내려받은 뒤 이 창에 끌어다 놓아주세요.','This file is too large to open directly. Download it, then drop it on this window.'],fail:[c=>`Drive에서 파일을 받지 못했습니다 (${c}). 다시 누르거나, 내려받아 끌어다 놓아주세요.`,c=>`Drive did not return the file (${c}). Try again, or download it and drop it here.`],dl:['PDF 내려받기','Download PDF'],again:['목록으로','Back to list'],large:['큰 파일: 내려받기','Large: download'],derr:['Drive에 연결하지 못했습니다. Claude에 Google Drive가 연결되어 있고 접근을 허용했는지 확인해주세요.','Could not reach Drive. Check that Google Drive is connected and allowed.'],dbig:['Drive에서 이 파일을 받지 못했습니다. 큰 파일은 PC로 내려받은 뒤 끌어다 놓아주세요.','Drive did not return this file. For large files, download it and drop it here.']};
 const KEYS=[[['Space 누른 채 이동','페이지를 후루룩 넘김 (휠도 가능)'],['Hold Space + move','Riffle through pages (wheel works too)']],[['확대했을 때 Space+위아래','쪽 안에서 위아래로 잠깐 이동, Shift를 같이 누르면 전체 보기'],['Zoomed: Space + up/down','Look up or down the page; add Shift to see it whole']],[['Space 떼기','읽던 곳으로 돌아옴'],['Release Space','Return to where you were']],[['누른 채 클릭','그 페이지에 머묾'],['Click while holding','Stay on that page']],[['Backspace','머물기 전 자리로 돌아감'],['Backspace','Go back to the previous spot']],[['← → 또는 휠','한 장씩 넘김'],['← → or wheel','Turn one page']],[['Ctrl+휠, + −','확대 / 축소, 0은 원래 크기'],['Ctrl+wheel, + −','Zoom, 0 resets']],[['더블클릭','그 자리를 2배로, 다시 누르면 원래대로'],['Double-click','Zoom 2× there, again to reset']],[['F','이 페이지에 손가락 끼우기 / 빼기'],['F','Keep / remove a finger here']],[['1~9 누른 채','끼워둔 페이지 보기, 떼면 돌아옴'],['Hold 1–9','See that finger’s page, release to return']],[['메모지 끌어다 놓기','아래 띠에 꽂거나 종이 위에 붙이기, 누르면 쓰기'],['Drag the note pad','Stick it on the strip or on the paper, click to write']],[['아래 띠','누르고 끌면 훑어보기, 짧게 누르면 이동'],['Bottom strip','Drag to skim, tap to jump']]];
 let lang=0;const t=k=>TX[k][lang];
 const CDN='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
@@ -320,19 +320,29 @@ if(GOOGLE.clientId&&GOOGLE.apiKey)$('gdrive').hidden=false;
 const js=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)});
 const note=k=>{const p=document.createElement('p');p.textContent=t(k);$('files').replaceChildren(p)};
 let listing=0;
+/* 파일 이름이 번호뿐인 논문이 많아, 본문 첫머리에서 제목을 뽑아 보여줌 */
+function heading(f){
+  let h=(f.contentSnippet||'').split('|')[0].replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/[*_#\\☆]/g,'').replace(/\s+/g,' ').trim();
+  const k=h.length>40?h.indexOf(h.slice(0,24),24):-1;if(k>0)h=h.slice(0,k).trim();return h.length<8?'':h.length>130?h.slice(0,130)+'…':h}
+function viaDownload(f,why){
+  $('drive').hidden=false;const p=document.createElement('p'),a=document.createElement('a'),b=document.createElement('button');p.textContent=why;a.textContent=t('dl');a.className='dl';a.href='https://drive.google.com/uc?export=download&id='+encodeURIComponent(f.id);a.target='_blank';a.rel='noopener';b.textContent=t('again');b.onclick=()=>list();
+  const n=document.createElement('p');n.textContent=heading(f)||f.title;n.style.color='inherit';$('files').replaceChildren(n,p,a,b)}
 async function list(){
   const id=++listing,w=$('q').value.trim().replace(/[\\']/g,'\\$&');note('listing');
   try{
-    const r=await mcp.callTool(DR,'search_files',{query:"mimeType = 'application/pdf'"+(w?` and title contains '${w}'`:''),pageSize:30,excludeContentSnippets:true,...(w?{}:{orderBy:'viewedByMeTime desc'})});
+    const r=await mcp.callTool(DR,'search_files',{query:"mimeType = 'application/pdf'"+(w?` and (title contains '${w}' or fullText contains '${w}')`:''),pageSize:30,snippetVerbosity:'BRIEF',...(w?{}:{orderBy:'viewedByMeTime desc'})});
     if(id!==listing)return;let v=r.payload;if(typeof v==='string')v=JSON.parse(v);const fs=v?.files||[];if(!fs.length)return note('none');
-    $('files').replaceChildren(...fs.map(f=>{const b=document.createElement('button');b.textContent=f.title;b.title=f.title;b.onclick=()=>fetchDrive(f);return b}))
+    $('files').replaceChildren(...fs.map(f=>{
+      const b=document.createElement('button'),n=document.createElement('b'),m=document.createElement('small'),h=heading(f),z=+f.fileSize||0,big=z>=(mem.get('drive-max')||1/0);
+      n.textContent=h||f.title;m.textContent=[h&&f.title,z&&(z/1e6).toFixed(1)+' MB',big&&t('large')].filter(Boolean).join(' · ');b.title=n.textContent;b.append(n,m);b.onclick=()=>big?viaDownload(f,t('big')):fetchDrive(f);return b}))
   }catch(e){console.warn(e);if(id===listing)note('derr')}}
 function bytes(r){
   let b=r.content?.find(c=>c.resource?.blob)?.resource.blob,v=r.payload;if(!b){if(typeof v==='string'){try{v=JSON.parse(v)}catch{}}b=typeof v==='string'?v:v?.content||v?.blob||v?.data}
   const bin=atob(b.replace(/-/g,'+').replace(/_/g,'/'));if(!bin.slice(0,1024).includes('%PDF'))throw Error('not pdf');return Uint8Array.from(bin,c=>c.charCodeAt(0))}
 async function fetchDrive(f){
   $('drive').hidden=true;say(t('opening'),true);
-  try{open(new File([bytes(await mcp.callTool(DR,'download_file_content',{fileId:f.id}))],f.title))}catch(e){console.warn(e);say(t('dbig'))}}
+  try{open(new File([bytes(await mcp.callTool(DR,'download_file_content',{fileId:f.id}))],f.title))}
+  catch(e){console.warn(e);say('');const big=e?.code==='response_too_large',z=+f.fileSize||0;if(big&&z)mem.set('drive-max',Math.min(z,mem.get('drive-max')||1/0));viaDownload(f,big?t('big'):t('fail')(e?.code||e?.message||'?'))}}
 let token;
 async function picker(){
   try{
