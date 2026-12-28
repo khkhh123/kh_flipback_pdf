@@ -26,17 +26,19 @@ h1{font-size:15px;font-weight:600;margin:0;flex:1 1 120px;overflow:hidden;text-o
 <header><h1 id="name"></h1>
 <div id="modes"><button id="m-one" data-m="one" data-t="one"></button><button id="m-two" data-m="two" data-t="two"></button><button id="m-width" data-m="width" data-t="width"></button></div>
 <div id="zoom"><button id="z-out" aria-label="−">−</button><button id="z-fit">100%</button><button id="z-in" aria-label="+">+</button></div>
-<button id="mark" data-t="mark"></button><button id="full" data-t="full"></button><button id="help" data-t="help"></button><button id="lang">EN</button><button id="gdrive" data-t="drive" hidden></button><button id="open" data-t="open"></button>
+<button id="mark" data-t="mark"></button><button id="full" data-t="full"></button><button id="help" data-t="help"></button><button id="lang">EN</button><button id="mine" data-t="mine" hidden></button><button id="gdrive" data-t="drive" hidden></button><button id="open" data-t="open"></button>
 <input id="file" type="file" accept="application/pdf,.pdf" hidden></header>
 <style>
-#desk{flex:1;position:relative;overflow:auto;scrollbar-gutter:stable both-edges;display:flex;padding:14px 32px;outline:0}@media(max-width:900px){#tabs .note:hover,#tabs .note.ed{max-width:60vw}}
+#desk{flex:1;position:relative;overflow:auto;scrollbar-gutter:stable both-edges;display:flex;padding:14px 32px;outline:0}@media(max-width:700px){#hint{display:none}}@media(max-width:900px){#tabs .note:hover,#tabs .note.ed{max-width:60vw}}
 #desk.hold{cursor:ew-resize}#desk.big{cursor:grab}#desk.big.hold{cursor:move}
 #book{margin:auto;position:relative;flex:none}
 #lens{position:absolute;pointer-events:none}#page{display:block;background:#fff;box-shadow:0 2px 10px #0004}
 .edge{position:absolute;top:3px;bottom:3px;background:repeating-linear-gradient(90deg,#fff 0 1px,#a9a49b 1px 2px)}
 #el{right:100%}#er{left:100%}
-#tip,#drive{position:absolute;inset:0;margin:auto;width:min(520px,calc(100% - 32px));height:max-content;max-height:calc(100% - 20px);overflow:auto;background:var(--bar);border-radius:10px;padding:22px 24px;box-shadow:0 10px 40px #0006;z-index:3}
-#tip h2,#drive h2{margin:0 0 6px;font-size:22px;line-height:1.25}#tip p{margin:0 0 14px;color:var(--dim)}
+#tip,#drive,#lib{position:absolute;inset:0;margin:auto;width:min(520px,calc(100% - 32px));height:max-content;max-height:calc(100% - 20px);overflow:auto;background:var(--bar);border-radius:10px;padding:22px 24px;box-shadow:0 10px 40px #0006;z-index:3}
+#tip h2,#drive h2,#lib h2{margin:0 0 6px;font-size:22px;line-height:1.25}#lib p{margin:0 0 8px;color:var(--dim)}#papers{max-height:min(420px,55vh);overflow:auto;margin-bottom:12px}#papers div{display:flex;gap:6px;border-bottom:1px solid var(--line);align-items:stretch}#papers button{border:0;border-radius:0}#papers button:hover{background:var(--bg)}#papers .go{flex:1;text-align:left;white-space:normal;padding:9px 6px;line-height:1.35}#papers b{display:block;font-weight:600}#papers small{color:var(--dim);font-size:13px}#papers .no{color:var(--hot);font-size:13px;padding:0 8px}
+#sync{font-size:13px}#sync.bad{color:var(--hot)}
+#tip p{margin:0 0 14px;color:var(--dim)}
 #drive input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit}
 #files{margin:10px 0;max-height:320px;overflow:auto}#files button{display:block;width:100%;min-height:44px;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;overflow:hidden;text-overflow:ellipsis}#files button:hover{background:var(--bg)}#files p{color:var(--dim)}#files b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;line-height:1.35;white-space:normal}#files small{display:block;font-size:13px;color:var(--dim);overflow:hidden;text-overflow:ellipsis}#files button{padding:8px 6px}.dl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:var(--hot);color:light-dark(#fff,#1d1c1b);font-weight:600;text-decoration:none}
 dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 14px;margin:0 0 18px}dt{font-weight:600}dd{margin:0}
@@ -47,6 +49,7 @@ body.drag #wrap::after{content:attr(data-drop);position:absolute;inset:10px;bord
 <div id="wrap"><main id="desk" tabindex="-1"><div id="book"><i class="edge" id="el"></i><canvas id="page" role="img" aria-label="PDF page"></canvas><canvas id="lens" hidden></canvas><div id="notes"></div><i class="edge" id="er"></i></div></main>
 <div id="msg" role="status" hidden></div>
 <section id="tip"><h2 data-t="tipH"></h2><p data-t="tipP"></p><dl id="keys"></dl><button id="close" data-t="close"></button></section>
+<section id="lib" hidden><h2 data-t="mine"></h2><p id="libp"></p><div id="papers"></div><button id="lclose" data-t="dclose"></button></section>
 <section id="drive" hidden><h2 data-t="drive"></h2><form id="find"><input id="q" type="search" autocomplete="off"></form><div id="files"></div><button id="dclose" data-t="dclose"></button></section></div>
 <style>
 footer{background:var(--bar);padding:4px 16px 8px}
@@ -72,13 +75,16 @@ footer{background:var(--bar);padding:4px 16px 8px}
 #strip i[data-k]{height:22px}#strip i.on[data-k]{height:30px}#strip i[data-k]::before{content:attr(data-k);position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font:700 13px/1 sans-serif;color:var(--bar)}
 #strip i.memo::after{content:'';position:absolute;bottom:100%;left:50%;width:min(100%,14px);height:8px;transform:translateX(-50%);background:light-dark(#f2c200,#ffe066)}
 </style>
-<footer><div id="dock"><div id="strip" aria-hidden="true"></div><div id="tabs"></div></div><div id="info"><b id="num"></b><button id="pad" data-t="memo"></button><button id="ncopy" hidden></button><span id="hint"></span></div></footer>
+<footer><div id="dock"><div id="strip" aria-hidden="true"></div><div id="tabs"></div></div><div id="info"><b id="num"></b><button id="pad" data-t="memo"></button><button id="ncopy" hidden></button><span id="sync" role="status"></span><span id="hint"></span></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),desk=$('desk'),cv=$('page'),cx=cv.getContext('2d'),strip=$('strip');
 /* GitHub Pages 등에 직접 올릴 때만 채움. 비어 있으면 Drive 버튼이 나타나지 않음 (README 참고) */
 const GOOGLE={clientId:'',apiKey:'',appId:''};
 const TX={
+mine:['내 논문','My papers'],tipPc:['뒤에 열린 연습용 문서로 바로 해볼 수 있습니다. PDF를 이 창에 끌어다 놓으면 열리고, 메모와 함께 이 페이지의 온라인 저장소에 저장됩니다.','Try it on the practice document behind this card. Drop a PDF on this window to open it. It is saved online with this page, together with its notes.'],libp:['연 논문은 여기에 자동으로 저장되고, 다른 기기에서도 메모와 함께 열립니다.','Papers you open are kept here and open on your other devices with their notes.'],libnone:['아직 저장된 논문이 없습니다. PDF를 열면 여기에 생깁니다.','No papers yet. Open a PDF and it appears here.'],libload:['불러오는 중…','Loading…'],liberr:['목록을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어주세요.','The list did not load. Check your connection and try again.'],row:[(n,k)=>`${n}쪽`+(k?` · 메모 ${k}개`:''),(n,k)=>`${n} pages`+(k?` · ${k} notes`:'')],nopdf:['PDF 없음: 파일을 열면 이어짐','No PDF: open the file to continue'],del:['삭제','Delete'],sure:['메모까지 삭제','Delete with notes'],deleted:['논문과 메모를 삭제했습니다.','Paper and notes deleted.'],delerr:['삭제하지 못했습니다. 다시 시도해주세요.','Could not delete. Try again.'],
+s_local:['이 기기에만 저장','Saved on this device only'],s_wait:['온라인 확인 중…','Checking online…'],s_save:['저장 중…','Saving…'],s_up:['PDF 올리는 중…','Uploading PDF…'],s_ok:['온라인에 저장됨','Saved online'],s_part:['메모만 온라인에 저장됨','Only notes saved online'],s_err:['아직 온라인에 저장 안 됨','Not saved online yet'],
+big32:['32MB가 넘는 PDF는 올릴 수 없습니다. 메모만 온라인에 저장합니다.','PDFs over 32 MB cannot be uploaded. Only the notes are saved online.'],full100:['온라인 저장 공간이 가득 찼습니다. 내 논문에서 안 보는 논문을 지워주세요.','Online storage is full. Delete papers you no longer need from My papers.'],upfail:['PDF를 올리지 못했습니다. 메모는 저장됩니다. 논문을 다시 열면 한 번 더 시도합니다.','The PDF was not uploaded. Notes are saved. Open the paper again to retry.'],getfail:['저장된 PDF를 받지 못했습니다. 다시 시도해주세요.','The saved PDF did not load. Try again.'],
 one:['한 쪽','One page'],two:['두 쪽','Two pages'],width:['폭 맞춤','Fit width'],mark:['손가락 끼우기','Keep a finger here'],full:['전체 화면','Full screen'],help:['사용법','How to'],open:['PDF 열기','Open PDF'],drive:['Drive에서 열기','Open from Drive'],
 demo:['연습용 문서','Practice document'],demoP:['Fig. 3은 13쪽에 있습니다. Space를 누른 채 찾아보세요.','Fig. 3 is on page 13. Hold Space and find it.'],
 tipH:['Space를 누른 채 마우스를 좌우로','Hold Space, move the mouse sideways'],tipP:['뒤에 열린 연습용 문서로 바로 해볼 수 있습니다. PDF는 이 창에 끌어다 놓으면 열리고, 서버로 올라가지 않습니다.','Try it on the practice document behind this card. Drop a PDF on this window to open it. It is never uploaded.'],close:['닫고 해보기','Close and try'],dclose:['닫기','Close'],drop:['여기에 놓으면 열립니다','Drop to open'],
@@ -89,7 +95,7 @@ const KEYS=[[['Space 누른 채 이동','페이지를 후루룩 넘김 (휠도 �
 let lang=0;const t=k=>TX[k][lang];
 const CDN='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mem={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
-let zoom=1;
+let zoom=1,file=null,base=0,dirty=false,seen=0,sig='',ref=null,ready=false,unsub=null,remote=null,pushing=false,pushT,posT;const known=new Set();
 let src,gen=0,cur=0,shown=0,mode=mem.get('flip-mode')||'one',hold=null,past=[],marks=[],notes=[],nver=0,drag=null,lo=[],hi=new Map(),loScale=1,busy=false,mx=innerWidth/2,my=innerHeight/2,shift=false,docKey='demo',settle;
 
 /* 연습용 문서 */
@@ -165,7 +171,10 @@ function paint(){const b=busy;busy=true;show(shown);busy=b}
 
 function go(p,y=0,keep){p=align(p);if(keep&&p!==cur){past.push({p:cur,y:desk.scrollTop});if(past.length>50)past.shift()}cur=p;show(p);desk.scrollTop=y;save()}
 function back(){const b=past.pop();if(b)go(b.p,b.y)}
-const save=()=>mem.set('flip-pos:'+docKey,{p:hold?hold.from:cur,marks,notes})||notes.length&&say(t('nosave'));
+/* 메모와 위치는 늘 이 기기에 먼저 저장하고, 온라인 저장이 되는 곳에서는 뒤따라 올림 */
+const newId=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4),content=()=>JSON.stringify([marks,notes]);
+const keep=()=>mem.set('flip-pos:'+docKey,{p:hold?hold.from:cur,marks,notes,base,dirty,seen})||notes.length&&say(t('nosave'));
+function save(){for(const n of notes)n.id||=newId();const c=content();seen=Date.now();if(c!==sig){sig=c;dirty=true;later()}else if(ref&&ready){clearTimeout(posT);posT=setTimeout(pushPos,4000)}keep()}
 
 /* 훑어보기 */
 function start(kind){
@@ -201,19 +210,19 @@ addEventListener('keydown',e=>{
   if(e.key==='Shift'){setFit(true);return}
   if((e.ctrlKey||e.metaKey)&&/^[-+=0]$/.test(e.key)){e.preventDefault();setZoom(e.key==='0'?1:e.key==='-'?zoom/1.25:zoom*1.25);return}
   if(e.ctrlKey||e.metaKey||e.altKey)return;const c=e.code,dg=/^(?:Digit|Numpad)([1-9])$/.exec(c);
-  if(c==='Escape'){$('tip').hidden=$('drive').hidden=true;end();used=c;return}
-  if(c==='Space'&&e.target.closest?.('#drive,.note'))return;
+  if(c==='Escape'){$('tip').hidden=$('drive').hidden=$('lib').hidden=true;end();used=c;return}
+  if(c==='Space'&&e.target.closest?.('#drive,#lib,.note'))return;
   if(/^[-+=0]$/.test(e.key)&&!hold){setZoom(e.key==='0'?1:e.key==='-'?zoom/1.25:zoom*1.25);return}
   if(c==='Space'){e.preventDefault();$('tip').hidden=true;if(!e.repeat&&used!==c)start(c);return}
   if(dg){const p=marks[dg[1]-1];if(!e.repeat&&p!=null&&used!==c){$('tip').hidden=true;start(c);if(hold.kind===c)peek(p)}return}
-  if(e.target.closest?.('#tip,#drive')||hold&&!/Arrow/.test(c))return;
+  if(e.target.closest?.('#tip,#drive,#lib')||hold&&!/Arrow/.test(c))return;
   const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[c];
   if(d){e.preventDefault();if(hold)nudge(d);else go(cur+d*step())}
   else if(c==='ArrowDown'||c==='ArrowUp'){e.preventDefault();turn(c==='ArrowDown'?1:-1,90)}
   else if(c==='Home')go(0,0,1);else if(c==='End')go(src.n-1,0,1);
   else if(c==='Backspace'){e.preventDefault();back()}
   else if(c==='KeyF'&&!e.repeat)finger()});
-addEventListener('keyup',e=>{if(e.key==='Shift')setFit(false);if(e.code==='Space'&&!e.target.closest?.('#drive,.note'))e.preventDefault();if(used===e.code||used==='Escape')used=null;if(hold?.kind===e.code)end()});
+addEventListener('keyup',e=>{if(e.key==='Shift')setFit(false);if(e.code==='Space'&&!e.target.closest?.('#drive,#lib,.note'))e.preventDefault();if(used===e.code||used==='Escape')used=null;if(hold?.kind===e.code)end()});
 addEventListener('blur',()=>{end();used=null;shift=false});
 addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&hold?.kind!=='strip')return;mx=e.clientX;my=e.clientY;if(hold?.kind==='Space')move();else if(hold?.kind==='strip'){hold.moved||=Math.abs(mx-hold.x0)>4;const p=align(at(mx));if(p!==shown)peek(p)}});
 desk.addEventListener('pointerdown',e=>{if(hold&&hold.kind!=='strip'){e.preventDefault();used=hold.kind;const r=cv.getBoundingClientRect();end(true,clamp((e.clientY-r.top)/r.height,0,1))}});
@@ -253,7 +262,7 @@ function changed(){nver++;save();countNotes();show(shown)}
 function noteEl(n,r){
   const d=document.createElement('div'),x=document.createElement('textarea'),b=document.createElement('button');
   d.className='note';d.style.setProperty('--r',r+'deg');x.value=n.t;x.placeholder=t('pg')(n.p+1);x.ariaLabel=`${t('memo')}, ${t('pg')(n.p+1)}`;x.maxLength=4000;
-  x.oninput=()=>{n.t=x.value;save();countNotes()};x.onfocus=()=>d.classList.add('ed');x.onblur=()=>{d.classList.remove('ed');x.scrollTop=0};
+  x.oninput=()=>{n.t=x.value;n.ts=Date.now();save();countNotes()};x.onfocus=()=>d.classList.add('ed');x.onblur=()=>{d.classList.remove('ed');x.scrollTop=0;setTimeout(settleRemote)};
   b.textContent='×';b.ariaLabel='×';b.onclick=()=>{const i=notes.indexOf(n),k=docKey;notes.splice(i,1);changed();if(n.t.trim())say(t('gone'),false,()=>{if(k===docKey){notes.splice(i,0,n);changed()}})};
   d.append(x,b);d.addEventListener('pointerdown',e=>{if(hold)return;e.stopPropagation();if(e.target===b||d.classList.contains('ed'))return;dragNote(e,n,()=>x.focus({preventScroll:true}))});
   d.addEventListener('dblclick',e=>e.stopPropagation());els.set(n,d);return d}
@@ -277,7 +286,7 @@ function dragNote(e,n,tap){
     if(over(mx,my)){if(!hold)start('pad');const p=align(at(mx));if(p!==shown)peek(p)}else if(hold?.kind==='pad')end()};
   const off=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',no);el.classList.remove('lift');g.remove();drag=null;if(hold?.kind==='pad')end()};
   const no=()=>{off();show(shown)};
-  const add=q=>{let m=n;if(m)Object.assign(m,q);else notes.push(m={t:'',...q});nver++;off();changed();if(!n)write(m)};
+  const add=q=>{q.ts=Date.now();let m=n;if(m)Object.assign(m,q);else notes.push(m={t:'',...q});nver++;off();changed();if(!n)write(m)};
   const up=e=>{
     if(!moved){off();if(tap)tap();else add({p:cur,s:1});return}
     if(over(e.clientX,e.clientY))return add({p:at(e.clientX),s:1});
@@ -291,27 +300,107 @@ $('ncopy').onclick=()=>navigator.clipboard.writeText($('name').textContent+'\n'+
 /* 열기 */
 function say(m,stay,undo){$('msg').textContent=m;$('msg').hidden=!m;if(undo){const b=document.createElement('button');b.textContent=t('undo');b.style.marginLeft='10px';b.onclick=()=>{undo();say('')};$('msg').append(b)}clearTimeout(say.t);if(m&&!stay)say.t=setTimeout(()=>$('msg').hidden=true,5000)}
 function use(s,name,k){
+  detach();
   end();if(zoom>1){zoom=1;$('z-fit').textContent='100%';desk.classList.remove('big')}gen++;const old=src;src=s;docKey=k;lo=[];hi.clear();past=[];$('name').textContent=name;$('name').title=name;
   const touch=matchMedia('(pointer:coarse)').matches,[a,b]=s.sizes[0],px=Math.min((touch?25e6:70e6)/s.n,3.2e6),fit=Math.min((desk.clientWidth-64)/a,(desk.clientHeight-28)/b)*dpr();
   loScale=Math.max(.1,Math.min(Math.sqrt(px/(a*b)),fit));
-  const m=mem.get('flip-pos:'+k);marks=(m?.marks||[]).filter(i=>i<s.n);notes=(m?.notes||[]).filter(n=>n.p<s.n).map(n=>n.s==null?{...n,s:n.x===.93?1:0}:n);els.clear();nver++;countNotes();strip.replaceChildren(...Array.from({length:s.n},()=>document.createElement('i')));
-  cur=align(m?.p||0);show(cur);desk.scrollTop=0;old?.close?.()}
+  const m=mem.get('flip-pos:'+k);marks=(m?.marks||[]).filter(i=>i<s.n);notes=(m?.notes||[]).filter(n=>n.p<s.n).map(n=>n.s==null?{...n,s:n.x===.93?1:0}:n);base=m?.base||0;dirty=!!m?.dirty;seen=m?.seen||0;for(const n of notes)n.id||=newId();sig=content();els.clear();nver++;countNotes();strip.replaceChildren(...Array.from({length:s.n},()=>document.createElement('i')));
+  cur=align(m?.p||0);show(cur);desk.scrollTop=0;old?.close?.();$('sync').textContent=''}
 let lib;const load=()=>lib||=new Promise((ok,no)=>{const s=document.createElement('script');s.src=CDN+'pdf.min.js';s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+'pdf.worker.min.js';ok(pdfjsLib)};s.onerror=()=>{lib=null;no(Error('lib'))};document.head.append(s)});
 let maps;class CMaps{async fetch({name}){maps||=fetch('cmaps.json').then(r=>r.json());const b=atob((await maps)[name]);return{cMapData:Uint8Array.from(b,c=>c.charCodeAt(0)),compressionType:1}}}
-let opening=0;
+let opening=0,opened=false;
 async function open(f,quiet){
-  if(!f)return;const id=++opening;say(t('opening'),true);
+  if(!f)return;opened=true;const id=++opening;say(t('opening'),true);
   try{
     const buf=await f.arrayBuffer().catch(()=>{throw Error('noread')}),L=await load(),doc=await L.getDocument({data:buf,CMapReaderFactory:CMaps,useWorkerFetch:false,useSystemFonts:true,isEvalSupported:false}).promise;
     const sizes=[];for(let i=1;i<=doc.numPages;i++){const v=(await doc.getPage(i)).getViewport({scale:1});sizes.push([v.width,v.height]);if(i%25===0)say(`${t('opening')} ${i}/${doc.numPages}`,true)}
     if(id!==opening){doc.destroy();return}
-    use({n:doc.numPages,sizes,close:()=>doc.destroy(),async render(i,c,s,ox=0,oy=0){const p=await doc.getPage(i+1);await p.render({canvasContext:c.getContext('2d'),viewport:p.getViewport({scale:s,offsetX:ox,offsetY:oy})}).promise}},f.name,f.name+':'+f.size);
-    say('');$('tip').hidden=true;desk.focus();if(!quiet)store(f)
+    use({n:doc.numPages,sizes,close:()=>doc.destroy(),title:()=>titleOf(doc),async render(i,c,s,ox=0,oy=0){const p=await doc.getPage(i+1);await p.render({canvasContext:c.getContext('2d'),viewport:p.getViewport({scale:s,offsetX:ox,offsetY:oy})}).promise}},f.name,f.name+':'+f.size);file=f;attach();
+    say('');$('tip').hidden=$('lib').hidden=true;desk.focus();if(!quiet)store(f)
   }catch(e){console.warn(e);if(id===opening)say(t(e.name==='PasswordException'?'pw':['lib','noread'].includes(e.message)?e.message:'bad'))}}
 /* 마지막 파일은 이 브라우저에만 보관 */
 const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('flip',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 async function store(f){try{(await db()).transaction('f','readwrite').objectStore('f').put(f,'last')}catch{}}
 async function restore(){try{const d=await db(),r=d.transaction('f').objectStore('f').get('last');r.onsuccess=()=>{if(r.result&&!opening)open(r.result,true)}}catch{}}
+
+/* ---------- 온라인 저장 (Claude에서 열 때만) ----------
+   papers/<id>: {name,size,n,title,p,seen, notes,marks,at, asset}. at은 메모가 바뀐 시각, seen은 마지막으로 본 시각 */
+let cdb=null,cas=null;const uploading=new Set();
+const rowId=k=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<k.length;i++){const c=k.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}return'p'+(a>>>0).toString(36)+'-'+(b>>>0).toString(36)+'-'+k.length};
+const copy=x=>JSON.parse(JSON.stringify(x));
+function state(k){const e=$('sync');e.textContent=docKey==='demo'||!k?'':t('s_'+k);e.classList.toggle('bad',k==='err');state.k=k}
+const rest=()=>state(!ref||!ready?'wait':dirty?'err':uploading.has(docKey)?'up':remote?.asset?'ok':'part');
+/* 제목: 첫 쪽에서 가장 큰 글자 */
+async function titleOf(doc){try{
+  const it=(await(await doc.getPage(1)).getTextContent()).items.filter(i=>i.str.trim()),h=i=>Math.round(Math.hypot(i.transform[2],i.transform[3])*2)/2,hs=[...new Set(it.map(h))].sort((a,b)=>b-a);
+  for(const z of hs.slice(0,4)){const x=it.filter(i=>h(i)===z).map(i=>i.str).join(' ').replace(/\s+/g,' ').trim();if(x.length>=12&&/[a-z가-힣]{2}/i.test(x))return x.slice(0,200)}}catch{}return''}
+function detach(){if(dirty&&ready&&ref)push();unsub?.();unsub=ref=remote=null;ready=pushing=false;file=null;clearTimeout(pushT);clearTimeout(posT)}
+function attach(){
+  if(docKey==='demo')return;if(!cdb)return state('local');
+  unsub?.();ready=false;remote=null;const r=ref=cdb.collection('papers').doc(rowId(docKey)),s=src,f=file,key=docKey,p0=cur,seen0=seen;state('wait');
+  const slow=setTimeout(()=>{if(ref===r&&!ready)state('err')},10000);
+  unsub=r.onSnapshot(async q=>{
+    if(ref!==r||q.metadata?.fromCache||q.metadata?.hasPendingWrites)return;clearTimeout(slow);
+    if(!q.exists){
+      if(ready){ref=null;unsub?.();state('local');return}   /* 다른 기기에서 지움: 되살리지 않음 */
+      if(attach.making===key)return;attach.making=key;
+      try{const title=await s.title?.()||'';if(ref!==r)return;const at=Date.now(),c=content();await r.set({name:f.name,size:f.size,n:s.n,title,p:cur,seen:at,at,marks:copy(marks),notes:copy(notes)});known.add(at);if(ref!==r)return;base=at;dirty=content()!==c;ready=true;keep();if(dirty)later();upload(r,f,key)}
+      catch(e){console.warn(e);if(ref===r){state('err');if(e?.code==='quota_exceeded')say(t('full100'))}}finally{attach.making=null}
+      return}
+    remote=q.data();const first=!ready;ready=true;if(first&&!base&&notes.length)dirty=true;settleRemote();
+    if(first){if(remote.seen>seen0&&cur===p0&&!hold&&remote.p!==cur&&remote.p<src.n)go(remote.p);if(!remote.asset)upload(r,f,key)}
+    rest()
+  },e=>{clearTimeout(slow);console.warn(e);if(ref===r){ref=null;state('err')}})}
+/* 다른 기기에서 바뀐 메모를 받음. 여기에도 아직 안 올린 수정이 있으면 메모별로 합침 */
+function settleRemote(){
+  if(!remote||!ready||pushing||drag||document.activeElement?.closest?.('.note'))return;
+  if(remote.at===base||known.has(remote.at)){if(dirty)later();return}
+  known.add(remote.at);const rn=copy(remote.notes||[]),rm=copy(remote.marks||[]);
+  if(dirty){const by=new Map(rn.map(n=>[n.id,n]));for(const n of notes){const o=by.get(n.id);if(!o||(n.ts||0)>(o.ts||0))by.set(n.id,n)}notes=[...by.values()];marks=[...new Set([...rm,...marks])].slice(0,9)}
+  else{notes=rn;marks=rm}
+  notes=notes.filter(n=>n.p<src.n);marks=marks.filter(i=>i<src.n);base=remote.at;sig=content();nver++;keep();countNotes();show(shown);if(dirty)later()}
+function later(ms=800){clearTimeout(pushT);if(!ref)return;state('save');pushT=setTimeout(push,ms)}
+async function push(){
+  clearTimeout(pushT);if(!ref||!ready||!dirty||pushing)return;
+  if(remote&&remote.at!==base&&!known.has(remote.at)&&!document.activeElement?.closest?.('.note')){settleRemote();return}
+  const r=ref,key=docKey,at=Date.now(),was=base;pushing=true;dirty=false;known.add(at);
+  try{await r.update({marks:copy(marks),notes:copy(notes),at,seen:at,p:hold?hold.from:cur});if(ref===r){base=at;keep()}else{const m=mem.get('flip-pos:'+key);if(m)mem.set('flip-pos:'+key,{...m,base:at,dirty:false})}}
+  catch(e){console.warn(e);if(ref===r){base=was;dirty=true;keep();if(e?.code==='quota_exceeded')say(t('full100'))}else{const m=mem.get('flip-pos:'+key);if(m)mem.set('flip-pos:'+key,{...m,dirty:true})}}
+  if(ref!==r)return;pushing=false;
+  if(dirty){const bad=base===was;later(bad?15000:800);if(bad)state('err')}else{rest();settleRemote()}}
+async function pushPos(){if(!ref||!ready)return;if(pushing||dirty){posT=setTimeout(pushPos,2000);return}const r=ref;pushing=true;try{await r.update({p:cur,seen:Date.now()})}catch(e){console.warn(e)}if(ref===r){pushing=false;if(dirty)later()}}
+async function upload(r,f,key){
+  if(!cas||!f||uploading.has(key))return rest();if(f.size>32*1048576){say(t('big32'));return rest()}
+  uploading.add(key);if(ref===r)state('up');
+  try{const a=await cas.upload(f.slice(0,f.size,'application/pdf'),{type:'application/pdf'});await r.update({asset:a.id});if(ref===r)remote={...remote,asset:a.id,at:remote?.at??base}}
+  catch(e){console.warn(e);if(ref===r)say(t(e?.code==='quota_or_state'?'full100':'upfail'))}
+  uploading.delete(key);if(ref===r)rest()}
+for(const ev of['pagehide','visibilitychange'])document.addEventListener(ev,()=>{if(document.hidden){push();if(!dirty&&ref&&ready&&!pushing)pushPos()}});
+/* 내 논문 */
+function tipText(){if(cdb)document.querySelector('#tip p').textContent=t('tipPc')}
+async function library(){
+  $('tip').hidden=$('drive').hidden=true;$('lib').hidden=false;$('libp').textContent=t('libload');$('papers').replaceChildren();
+  let q;try{q=await cdb.collection('papers').orderBy('seen','desc').limit(500).get()}catch(e){console.warn(e);$('libp').textContent=t('liberr');return}
+  $('libp').textContent=t(q.docs.length?'libp':'libnone');
+  $('papers').replaceChildren(...q.docs.map(x=>{
+    const v=x.data(),d=document.createElement('div'),g=document.createElement('button'),b=document.createElement('b'),m=document.createElement('small'),no=document.createElement('button');
+    b.textContent=v.title||v.name;const k=(v.notes||[]).filter(n=>n.t?.trim()).length;m.textContent=[v.title&&v.name,t('row')(v.n,k),new Date(v.seen).toLocaleDateString(lang?'en':'ko',{month:'short',day:'numeric'}),!v.asset&&t('nopdf')].filter(Boolean).join(' · ');
+    g.className='go';g.append(b,m);g.onclick=()=>v.asset?fromCloud(v):$('file').click();
+    no.className='no';no.textContent=t('del');no.onclick=async()=>{
+      if(!no.dataset.sure){no.dataset.sure=1;no.textContent=t('sure');setTimeout(()=>{delete no.dataset.sure;no.textContent=t('del')},4000);return}
+      const key=v.name+':'+v.size;no.disabled=true;
+      try{if(key===docKey){unsub?.();unsub=ref=null;ready=dirty=false;clearTimeout(pushT);clearTimeout(posT)}
+        await cdb.collection('papers').doc(x.id).delete();if(v.asset)await cas?.delete(v.asset).catch(e=>console.warn(e));
+        if(key===docKey){use(demo,t('demo'),'demo');try{(await db()).transaction('f','readwrite').objectStore('f').delete('last')}catch{}}
+        try{localStorage.removeItem('flip-pos:'+key)}catch{}
+        d.remove();say(t('deleted'))}catch(e){console.warn(e);no.disabled=false;say(t('delerr'))}};
+    d.append(g,no);return d}))}
+async function fromCloud(v){
+  $('lib').hidden=true;say(t('opening'),true);
+  try{const a=await fetch('/_blob/'+encodeURIComponent(v.asset));if(!a.ok)throw Error(a.status);open(new File([await a.blob()],v.name,{type:'application/pdf'}))}catch(e){console.warn(e);say(t('getfail'))}}
+$('mine').onclick=()=>$('lib').hidden?library():$('lib').hidden=true;$('lclose').onclick=()=>{$('lib').hidden=true;desk.focus()};
+Promise.all(['db','assets'].map(n=>Promise.resolve(self.claude?.use?.(n)).catch(()=>null))).then(([d,a])=>{
+  if(!d)return;cdb=d;cas=a;tipText();$('mine').hidden=false;if(docKey!=='demo')attach();else setTimeout(async()=>{if(opened)return;try{if((await d.collection('papers').limit(1).get()).docs.length&&!opened)library()}catch{}},600)});
 
 /* Google Drive: 버튼을 누른 사람에게만 권한을 묻는다. 읽기만 한다 */
 let mcp=null;const DR='Google Drive';
@@ -354,10 +443,10 @@ async function picker(){
       try{const r=await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(f.id)}?alt=media&supportsAllDrives=true`,{headers:{Authorization:'Bearer '+token.v}});if(!r.ok)throw Error(r.status);open(new File([await r.blob()],f.name))}catch(e){console.warn(e);say(t('dbig'))}
     }).build().setVisible(true)
   }catch(e){console.warn(e);if(e?.type!=='popup_closed'&&e?.error!=='access_denied')say(t('derr'))}}
-$('gdrive').onclick=()=>{$('tip').hidden=true;if(!mcp)return picker();$('drive').hidden=false;$('q').focus();list()};
+$('gdrive').onclick=()=>{$('tip').hidden=$('lib').hidden=true;if(!mcp)return picker();$('drive').hidden=false;$('q').focus();list()};
 $('find').onsubmit=e=>{e.preventDefault();list()};$('dclose').onclick=()=>{$('drive').hidden=true;desk.focus()};
 function setLang(n){lang=n;document.documentElement.lang=n?'en':'ko';document.title=n?'Flipback':'Flipback';$('lang').textContent=n?'한국어':'EN';$('q').placeholder=t('q');$('pad').title=t('memoTip');countNotes();$('q').ariaLabel=t('q');$('wrap').dataset.drop=t('drop');
-  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));$('keys').replaceChildren(...KEYS.flatMap(k=>k[n].map((x,i)=>{const e=document.createElement(i?'dd':'dt');e.textContent=x;return e})));
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));state(state.k);tipText();$('keys').replaceChildren(...KEYS.flatMap(k=>k[n].map((x,i)=>{const e=document.createElement(i?'dd':'dt');e.textContent=x;return e})));
   if(docKey==='demo')use(demo,t('demo'),'demo');else show(shown)}
 $('lang').onclick=()=>{setLang(lang?0:1);mem.set('flip-lang',lang)};
 $('z-in').onclick=()=>setZoom(zoom*1.25);$('z-out').onclick=()=>setZoom(zoom/1.25);$('z-fit').onclick=()=>setZoom(1);
@@ -365,7 +454,7 @@ $('open').onclick=()=>$('file').click();$('file').onchange=e=>{open(e.target.fil
 $('close').onclick=()=>{$('tip').hidden=true;desk.focus()};$('help').onclick=()=>$('tip').hidden=!$('tip').hidden;
 $('mark').onclick=finger;$('full').hidden=!document.fullscreenEnabled;$('full').onclick=()=>(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>say(t('nofull')));
 document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
-document.addEventListener('click',e=>{if(e.detail&&e.target.closest('header button:not(#gdrive,#open)'))desk.focus()});
+document.addEventListener('click',e=>{if(e.detail&&e.target.closest('header button:not(#gdrive,#open,#mine)'))desk.focus()});
 let depth=0;addEventListener('dragenter',e=>{e.preventDefault();depth++;document.body.classList.add('drag')});addEventListener('dragleave',()=>{if(--depth<=0){depth=0;document.body.classList.remove('drag')}});
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();depth=0;document.body.classList.remove('drag');window.focus();const f=e.dataTransfer.files[0];f?open(f):say(t('noread'))});
 let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{hi.clear();show(shown)},80)}).observe($('wrap'));
