@@ -24,6 +24,11 @@ h1{font-size:15px;font-weight:600;margin:0;flex:1 1 120px;overflow:hidden;text-o
 #gbox{display:flex;flex-wrap:wrap;align-items:center;gap:1px;padding:2px;border:1px solid var(--line);border-radius:8px}#gbox:not(:has(button:not([hidden]),span:not(:empty))){display:none}
 #gbox button{border-color:transparent;min-height:30px;padding:0 9px;font-size:13.5px}#gbox button:hover{background:var(--bg)}#gbox #sync{padding:0 8px;white-space:nowrap}#gbox #sync:empty{display:none}#gdir{max-width:170px;overflow:hidden;text-overflow:ellipsis}#br{display:none}
 @media(max-width:900px){#br{display:block;flex-basis:100%;height:0}header{gap:4px;padding:5px 8px}header h1{flex:1 1 90px;font-size:13px}header button{padding:0 8px;font-size:13px;min-height:32px}#z-fit{min-width:48px}#open{margin-left:auto}}
+/* 위쪽 메뉴: 상자 대신 얇은 선, 위아래 여백 최소 */
+#gbox{border:0;border-radius:0;padding:0 6px;border-right:1px solid var(--line)}
+@media(pointer:fine){header{padding:2px 12px;gap:0 4px}header button{min-height:26px;padding:0 7px;font-size:13px}#gbox button{min-height:26px;padding:0 6px;font-size:13px}h1{font-size:14px;flex-basis:60px}#z-fit{min-width:46px;padding:0}
+header>button:not(#open),#modes button,#zoom button{border-color:transparent}header button:hover{background:var(--bg)}header button[aria-pressed=true]{background:var(--ink)}header #open:hover{background:var(--hot)}#modes button,#zoom button{border-radius:6px!important;margin:0}#zoom,#modes{padding-right:6px;border-right:1px solid var(--line)}}
+@media(pointer:fine) and (max-width:1000px){#gbox{border-right:0;padding-right:0}#br{display:block;flex-basis:100%;height:0}#open{margin-left:auto}}
 </style>
 <header><h1 id="name"></h1>
 <div id="gbox"><span id="sync" role="status"></span><button id="gdir" hidden></button><button id="gsave" hidden></button><button id="mine" data-t="mine" hidden></button><button id="gdrive" data-t="drive" hidden></button></div><i id="br"></i>
