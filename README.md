@@ -4,13 +4,19 @@
 
 A PDF viewer that skims like a printed paper. Hold **Space** and move the mouse sideways to riffle through pages. Release to return to where you were, or click to stay.
 
-- Runs in the browser. PDFs are never uploaded; the last file and your place are kept only in your own browser.
+- Runs in the browser. PDFs, notes and your place stay in your own browser, unless you turn on saving to your own Google Drive.
 - One page, two pages, fit width, zoom, finger bookmarks (`F`, then hold `1`–`9`).
 - Zoomed in, hold Space and move up or down to look elsewhere on the page. Your zoom is kept; add Shift to see the whole page.
 - Sticky notes: drag the note pad onto the bottom strip and it stays tucked behind that page with its text showing, or drop it on the paper. Click a note to write, drag it to move it. Notes stay in your browser only and are not written into the PDF. Use the copy button to take them out.
 - Korean and English.
 
-## Google Drive (optional)
+## Saving to your Google Drive (optional)
+
+`Save to Drive` keeps the PDFs you open and their notes in the `Flipback` folder of your own Google Drive, and `My papers` continues them on another computer. Only people who press the button sign in, and only files made by this app (`drive.file`) are accessed. A sign-in lasts about an hour; after that, press `Resume Drive`.
+
+On your own site, enable the Google Drive API in Google Cloud Console, create an OAuth client ID (web application) and put it in `GOOGLE.clientId` in `index.html`. While it is empty the button stays hidden. The API key below is not needed for this.
+
+## Opening PDFs already in Drive (optional)
 
 The "Open from Drive" button is hidden until you set it up. Visitors are asked for access only when they press it.
 
