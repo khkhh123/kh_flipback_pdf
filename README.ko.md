@@ -12,7 +12,7 @@
 
 ## 내 Google Drive에 저장 (선택)
 
-`Drive 저장 켜기`를 누르면 연 PDF와 메모가 본인 Google Drive의 `Flipback` 폴더에 저장되고, 다른 컴퓨터에서 `내 논문`으로 이어 볼 수 있습니다. 버튼을 누른 사람만 로그인하며, 이 앱이 만든 파일(`drive.file`)에만 접근합니다. 로그인은 약 1시간 유지되고, 그 뒤에는 `Drive 이어서 저장`을 누르면 됩니다.
+`Drive 저장 켜기`를 누르면 연 PDF와 메모가 본인 Google Drive에서 고른 폴더에 저장되고, 다른 컴퓨터에서 `내 논문`으로 이어 볼 수 있습니다. 버튼을 누른 사람만 로그인하며, 이 앱이 만든 파일(`drive.file`)에만 접근합니다. 로그인은 약 1시간 유지되고, 그 뒤에는 `Drive 이어서 저장`을 누르면 됩니다.
 
 내 사이트에 올릴 때는 Google Cloud Console에서 Google Drive API를 켜고 OAuth 클라이언트 ID(웹 애플리케이션)를 만들어 `index.html`의 `GOOGLE.clientId`에 넣습니다. 비워두면 버튼이 보이지 않습니다. 아래의 API 키는 이 기능에는 필요 없습니다.
 

@@ -21,12 +21,15 @@ header{display:flex;gap:8px;align-items:center;padding:7px 16px;background:var(-
 h1{font-size:15px;font-weight:600;margin:0;flex:1 1 120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #modes,#zoom{display:flex}#modes button,#zoom button{border-radius:0;margin-left:-1px}#modes button:first-child,#zoom button:first-child{border-radius:6px 0 0 6px}#modes button:last-child,#zoom button:last-child{border-radius:0 6px 6px 0}#z-fit{min-width:62px;padding:0 6px}
 #open{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#1d1c1b);font-weight:600}
-@media(max-width:900px){header{gap:4px;padding:5px 8px}header h1{flex:1 1 100%;font-size:13px}header button{padding:0 8px;font-size:13px;min-height:32px}#z-fit{min-width:48px}#open{margin-left:auto}}
+#gbox{display:flex;flex-wrap:wrap;align-items:center;gap:1px;padding:2px;border:1px solid var(--line);border-radius:8px}#gbox:not(:has(button:not([hidden]),span:not(:empty))){display:none}
+#gbox button{border-color:transparent;min-height:30px;padding:0 9px;font-size:13.5px}#gbox button:hover{background:var(--bg)}#gbox #sync{padding:0 8px;white-space:nowrap}#gbox #sync:empty{display:none}#gdir{max-width:170px;overflow:hidden;text-overflow:ellipsis}#br{display:none}
+@media(max-width:900px){#br{display:block;flex-basis:100%;height:0}header{gap:4px;padding:5px 8px}header h1{flex:1 1 90px;font-size:13px}header button{padding:0 8px;font-size:13px;min-height:32px}#z-fit{min-width:48px}#open{margin-left:auto}}
 </style>
 <header><h1 id="name"></h1>
+<div id="gbox"><span id="sync" role="status"></span><button id="gdir" hidden></button><button id="gsave" hidden></button><button id="mine" data-t="mine" hidden></button><button id="gdrive" data-t="drive" hidden></button></div><i id="br"></i>
 <div id="modes"><button id="m-one" data-m="one" data-t="one"></button><button id="m-two" data-m="two" data-t="two"></button><button id="m-width" data-m="width" data-t="width"></button></div>
 <div id="zoom"><button id="z-out" aria-label="−">−</button><button id="z-fit">100%</button><button id="z-in" aria-label="+">+</button></div>
-<button id="mark" data-t="mark"></button><button id="full" data-t="full"></button><button id="help" data-t="help"></button><button id="lang">EN</button><button id="mine" data-t="mine" hidden></button><button id="gdrive" data-t="drive" hidden></button><button id="open" data-t="open"></button>
+<button id="mark" data-t="mark"></button><button id="full" data-t="full"></button><button id="help" data-t="help"></button><button id="lang">EN</button><button id="open" data-t="open"></button>
 <input id="file" type="file" accept="application/pdf,.pdf" hidden></header>
 <style>
 #desk{flex:1;position:relative;overflow:auto;scrollbar-gutter:stable both-edges;display:flex;padding:14px 32px;outline:0}@media(max-width:700px){#hint{display:none}}@media(max-width:900px){#tabs .note:hover,#tabs .note.ed{max-width:60vw}}
@@ -35,9 +38,11 @@ h1{font-size:15px;font-weight:600;margin:0;flex:1 1 120px;overflow:hidden;text-o
 #lens{position:absolute;pointer-events:none}#page{display:block;background:#fff;box-shadow:0 2px 10px #0004}
 .edge{position:absolute;top:3px;bottom:3px;background:repeating-linear-gradient(90deg,#fff 0 1px,#a9a49b 1px 2px)}
 #el{right:100%}#er{left:100%}
-#tip,#drive,#lib{position:absolute;inset:0;margin:auto;width:min(520px,calc(100% - 32px));height:max-content;max-height:calc(100% - 20px);overflow:auto;background:var(--bar);border-radius:10px;padding:22px 24px;box-shadow:0 10px 40px #0006;z-index:3}
-#tip h2,#drive h2,#lib h2{margin:0 0 6px;font-size:22px;line-height:1.25}#lib p{margin:0 0 8px;color:var(--dim)}#papers{max-height:min(420px,55vh);overflow:auto;margin-bottom:12px}#papers div{display:flex;gap:6px;border-bottom:1px solid var(--line);align-items:stretch}#papers button{border:0;border-radius:0}#papers button:hover{background:var(--bg)}#papers .go{flex:1;text-align:left;white-space:normal;padding:9px 6px;line-height:1.35}#papers b{display:block;font-weight:600}#papers small{color:var(--dim);font-size:13px}#papers .no{color:var(--hot);font-size:13px;padding:0 8px}
+#tip,#drive,#lib,#gpick{position:absolute;inset:0;margin:auto;width:min(520px,calc(100% - 32px));height:max-content;max-height:calc(100% - 20px);overflow:auto;background:var(--bar);border-radius:10px;padding:22px 24px;box-shadow:0 10px 40px #0006;z-index:3}
+#tip h2,#drive h2,#lib h2,#gpick h2{margin:0 0 6px;font-size:22px;line-height:1.25}#lib p{margin:0 0 8px;color:var(--dim)}#papers{max-height:min(420px,55vh);overflow:auto;margin-bottom:12px}#papers div{display:flex;gap:6px;border-bottom:1px solid var(--line);align-items:stretch}#papers button{border:0;border-radius:0}#papers button:hover{background:var(--bg)}#papers .go{flex:1;text-align:left;white-space:normal;padding:9px 6px;line-height:1.35}#papers b{display:block;font-weight:600}#papers small{color:var(--dim);font-size:13px}#papers .no{color:var(--hot);font-size:13px;padding:0 8px}
 #sync{font-size:13px}#sync.bad{color:var(--hot)}
+#gcr{display:flex;flex-wrap:wrap;align-items:center}#gcr button{border:0;padding:0 5px;min-height:32px;text-decoration:underline}#gls{height:min(260px,38vh);overflow:auto;border:1px solid var(--line);border-radius:6px;margin:4px 0 10px}#gls button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;min-height:42px;overflow:hidden;text-overflow:ellipsis}#gls button:hover{background:var(--bg)}#gls p{margin:0;padding:12px;color:var(--dim)}
+#gnew{font:inherit;font-size:16px;width:100%;min-height:42px;padding:0 12px;margin-bottom:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit}#gft{display:flex;gap:8px;flex-wrap:wrap}#gok{margin-left:auto;background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#1d1c1b);font-weight:600;overflow:hidden;text-overflow:ellipsis}#gok:disabled{opacity:.45;cursor:default}
 #tip p{margin:0 0 14px;color:var(--dim)}
 #drive input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit}
 #files{margin:10px 0;max-height:320px;overflow:auto}#files button{display:block;width:100%;min-height:44px;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;overflow:hidden;text-overflow:ellipsis}#files button:hover{background:var(--bg)}#files p{color:var(--dim)}#files b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;line-height:1.35;white-space:normal}#files small{display:block;font-size:13px;color:var(--dim);overflow:hidden;text-overflow:ellipsis}#files button{padding:8px 6px}.dl{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:var(--hot);color:light-dark(#fff,#1d1c1b);font-weight:600;text-decoration:none}
@@ -50,11 +55,12 @@ body.drag #wrap::after{content:attr(data-drop);position:absolute;inset:10px;bord
 <div id="msg" role="status" hidden></div>
 <section id="tip"><h2 data-t="tipH"></h2><p data-t="tipP"></p><dl id="keys"></dl><button id="close" data-t="close"></button></section>
 <section id="lib" hidden><h2 data-t="mine"></h2><p id="libp"></p><div id="papers"></div><button id="lclose" data-t="dclose"></button></section>
+<section id="gpick" role="dialog" aria-modal="true" hidden><h2 data-t="gpH"></h2><div id="gcr"></div><div id="gls"></div><input id="gnew" autocomplete="off" hidden><div id="gft"><button id="gmk" data-t="gpNew"></button><button id="gno" data-t="gpNo"></button><button id="gok"></button></div></section>
 <section id="drive" hidden><h2 data-t="drive"></h2><form id="find"><input id="q" type="search" autocomplete="off"></form><div id="files"></div><button id="dclose" data-t="dclose"></button></section></div>
 <style>
 footer{background:var(--bar);padding:4px 16px 8px}
 #info{display:flex;justify-content:space-between;gap:12px;color:var(--dim);font-size:13px;white-space:nowrap}#info b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}
-#info{align-items:center}#hint{margin-left:auto}#pad{min-height:28px;border:0;border-radius:2px;background:#ffe066;color:#2b2500;font-weight:600;box-shadow:2px 2px 0 #e0bd33,4px 4px 0 #c9a51f;cursor:grab;touch-action:none;margin:2px 6px 6px 4px}#ncopy,#gsave{min-height:28px}
+#info{align-items:center}#hint{margin-left:auto}#pad{min-height:28px;border:0;border-radius:2px;background:#ffe066;color:#2b2500;font-weight:600;box-shadow:2px 2px 0 #e0bd33,4px 4px 0 #c9a51f;cursor:grab;touch-action:none;margin:2px 6px 6px 4px}#ncopy{min-height:28px}
 .note{position:absolute;width:124px;height:84px;background:linear-gradient(#ffe066,#ffec99 30%);color:#2b2500;box-shadow:1px 3px 7px #0005;transform:rotate(var(--r,-3deg));transform-origin:50% 100%;cursor:grab;touch-action:none;z-index:2;transition:width .14s .08s,height .14s .08s,transform .14s .08s}
 .note textarea{display:block;width:100%;height:100%;border:0;resize:none;overflow:hidden;background:none;color:inherit;font:inherit;font-size:13px;line-height:1.35;padding:7px 8px;outline:0;pointer-events:none}.note textarea::placeholder{color:#7a6a1e;opacity:1}
 .note.ed{cursor:auto}.note.ed textarea{pointer-events:auto;overflow:auto;padding-right:26px}
@@ -75,7 +81,7 @@ footer{background:var(--bar);padding:4px 16px 8px}
 #strip i[data-k]{height:22px}#strip i.on[data-k]{height:30px}#strip i[data-k]::before{content:attr(data-k);position:absolute;bottom:2px;left:50%;transform:translateX(-50%);font:700 13px/1 sans-serif;color:var(--bar)}
 #strip i.memo::after{content:'';position:absolute;bottom:100%;left:50%;width:min(100%,14px);height:8px;transform:translateX(-50%);background:light-dark(#f2c200,#ffe066)}
 </style>
-<footer><div id="dock"><div id="strip" aria-hidden="true"></div><div id="tabs"></div></div><div id="info"><b id="num"></b><button id="pad" data-t="memo"></button><button id="ncopy" hidden></button><span id="sync" role="status"></span><button id="gsave" hidden></button><span id="hint"></span></div></footer>
+<footer><div id="dock"><div id="strip" aria-hidden="true"></div><div id="tabs"></div></div><div id="info"><b id="num"></b><button id="pad" data-t="memo"></button><button id="ncopy" hidden></button><span id="hint"></span></div></footer>
 <script>
 {
 const $=i=>document.getElementById(i),desk=$('desk'),cv=$('page'),cx=cv.getContext('2d'),strip=$('strip');
@@ -83,7 +89,8 @@ const $=i=>document.getElementById(i),desk=$('desk'),cv=$('page'),cx=cv.getConte
 const GOOGLE={clientId:'1051650568420-8c5vuv85lkneujmiitrki7tdhvpsvr7t.apps.googleusercontent.com',apiKey:'',appId:''};
 const TX={
 mine:['내 논문','My papers'],tipPc:['뒤에 열린 연습용 문서로 바로 해볼 수 있습니다. PDF를 이 창에 끌어다 놓으면 열리고, 메모와 함께 이 페이지의 온라인 저장소에 저장됩니다.','Try it on the practice document behind this card. Drop a PDF on this window to open it. It is saved online with this page, together with its notes.'],libp:['연 논문은 여기에 자동으로 저장되고, 다른 기기에서도 메모와 함께 열립니다.','Papers you open are kept here and open on your other devices with their notes.'],libnone:['아직 저장된 논문이 없습니다. PDF를 열면 여기에 생깁니다.','No papers yet. Open a PDF and it appears here.'],libload:['불러오는 중…','Loading…'],liberr:['목록을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어주세요.','The list did not load. Check your connection and try again.'],row:[(n,k)=>`${n}쪽`+(k?` · 메모 ${k}개`:''),(n,k)=>`${n} pages`+(k?` · ${k} notes`:'')],nopdf:['PDF 없음: 파일을 열면 이어짐','No PDF: open the file to continue'],del:['삭제','Delete'],sure:['메모까지 삭제','Delete with notes'],deleted:['논문과 메모를 삭제했습니다.','Paper and notes deleted.'],delerr:['삭제하지 못했습니다. 다시 시도해주세요.','Could not delete. Try again.'],
-gOn:['Drive 저장 켜기','Save to Drive'],gGo:['Drive 이어서 저장','Resume Drive'],gOff:['Drive 끄기','Turn off Drive'],gFail:[c=>`Google Drive에 연결하지 못했습니다 (${c}).`,c=>`Could not connect to Google Drive (${c}).`],gTip:['논문 PDF와 메모를 내 Google Drive의 Flipback 폴더에 저장하고, 다른 컴퓨터에서 이어 봅니다. 이 앱이 만든 파일에만 접근합니다.','Keeps your PDFs and notes in the Flipback folder of your own Google Drive, to continue on other computers. Only files made by this app are accessed.'],gStop:['Drive 저장을 껐습니다. Drive에 있는 파일은 그대로 있습니다.','Turned off. Files already in Drive stay there.'],
+gOn:['Drive 저장 켜기','Save to Drive'],gGo:['Drive 이어서 저장','Resume Drive'],gOff:['Drive 끄기','Turn off Drive'],gFail:[c=>`Google Drive에 연결하지 못했습니다 (${c}).`,c=>`Could not connect to Google Drive (${c}).`],gTip:['논문 PDF와 메모를 내 Google Drive에 저장하고, 다른 컴퓨터에서 이어 봅니다. 이 앱이 만든 파일에만 접근합니다.','Keeps your PDFs and notes in your own Google Drive, to continue on other computers. Only files made by this app are accessed.'],gpH:['Drive에서 PDF를 저장할 폴더','Drive folder for your PDFs'],gpNew:['새 폴더','New folder'],gpNo:['취소','Cancel'],gpName:['새 폴더 이름을 쓰고 Enter','Name of the new folder, then Enter'],gpRoot:['내 드라이브','My Drive'],gpOk:[n=>`'${n}'에 저장`,n=>`Save in '${n}'`],gpPick:['폴더를 고르세요','Choose a folder'],gpNone:['이 안에 폴더가 없습니다. 이 앱으로 만든 폴더만 보입니다.','No folders in here. Only folders made with this app are shown.'],gpErr:[c=>`폴더를 불러오지 못했습니다 (${c}).`,c=>`Could not load folders (${c}).`],gpTip:['저장할 폴더 바꾸기','Change the folder'],gMove:['저장한 논문을 새 폴더로 옮기는 중…','Moving saved papers…'],gMoved:[n=>`이제 '${n}' 폴더에 저장합니다.`,n=>`Now saving in '${n}'.`],
+gStop:['Drive 저장을 껐습니다. Drive에 있는 파일은 그대로 있습니다.','Turned off. Files already in Drive stay there.'],
 s_local:['이 기기에만 저장','Saved on this device only'],s_wait:['온라인 확인 중…','Checking online…'],s_save:['저장 중…','Saving…'],s_up:['PDF 올리는 중…','Uploading PDF…'],s_ok:['온라인에 저장됨','Saved online'],s_part:['메모만 온라인에 저장됨','Only notes saved online'],s_err:['아직 온라인에 저장 안 됨','Not saved online yet'],
 big32:['32MB가 넘는 PDF는 올릴 수 없습니다. 메모만 온라인에 저장합니다.','PDFs over 32 MB cannot be uploaded. Only the notes are saved online.'],full100:['온라인 저장 공간이 가득 찼습니다. 내 논문에서 안 보는 논문을 지워주세요.','Online storage is full. Delete papers you no longer need from My papers.'],upfail:['PDF를 올리지 못했습니다. 메모는 저장됩니다. 논문을 다시 열면 한 번 더 시도합니다.','The PDF was not uploaded. Notes are saved. Open the paper again to retry.'],getfail:['저장된 PDF를 받지 못했습니다. 다시 시도해주세요.','The saved PDF did not load. Try again.'],
 one:['한 쪽','One page'],two:['두 쪽','Two pages'],width:['폭 맞춤','Fit width'],mark:['손가락 끼우기','Keep a finger here'],full:['전체 화면','Full screen'],help:['사용법','How to'],open:['PDF 열기','Open PDF'],drive:['Drive에서 열기','Open from Drive'],
@@ -424,8 +431,16 @@ async function gd(u,o={}){
 const JH={'Content-Type':'application/json; charset=UTF-8'},FOLDER='application/vnd.google-apps.folder';
 function driveStore(){
   const has=(k,v)=>`appProperties has { key='${k}' and value='${v}' }`,seenFile=new Map();let dir;
-  const find=async(q,n=1000)=>{const out=[];let pt;do{const v=await(await gd('drive/v3/files?'+new URLSearchParams({q:q+' and trashed = false',orderBy:'createdTime',pageSize:n,fields:'nextPageToken,files(id,headRevisionId,appProperties)',...(pt?{pageToken:pt}:{})}))).json();out.push(...v.files||[]);pt=v.nextPageToken}while(pt&&out.length<n);return out};
-  const folder=()=>dir=dir||(async()=>{const f=(await find(has('flipback','folder')))[0];if(f)return f.id;return(await(await gd('drive/v3/files?fields=id',{method:'POST',headers:JH,body:JSON.stringify({name:'Flipback',mimeType:FOLDER,appProperties:{flipback:'folder'}})})).json()).id})().catch(e=>{dir=null;throw e});
+  const find=async(q,n=1000)=>{const out=[];let pt;do{const v=await(await gd('drive/v3/files?'+new URLSearchParams({q:q+' and trashed = false',orderBy:'createdTime',pageSize:n,fields:'nextPageToken,files(id,name,parents,headRevisionId,appProperties)',...(pt?{pageToken:pt}:{})}))).json();out.push(...v.files||[]);pt=v.nextPageToken}while(pt&&out.length<n);return out};
+  /* 저장 폴더에는 표시(flipback=folder)를 달아 두어, 어느 기기에서나 같은 폴더를 씀 */
+  const spot=()=>dir=dir||find(has('flipback','folder')).then(f=>{if(!f.length)throw{code:'nofolder'};return{id:f[0].id,name:f[0].name}}).catch(e=>{dir=null;throw e});
+  const folder=async()=>(await spot()).id,tag=(id,v)=>gd('drive/v3/files/'+encodeURIComponent(id)+'?fields=id',{method:'PATCH',headers:JH,body:JSON.stringify({appProperties:{flipback:v}})});
+  const folders=async at=>{const v=await(await gd('drive/v3/files?'+new URLSearchParams({q:`mimeType = '${FOLDER}' and '${at||'root'}' in parents and trashed = false`,pageSize:200,fields:'files(id,name)'}))).json();return v.files||[]};
+  const mkdir=async(name,at)=>(await(await gd('drive/v3/files?fields=id,name',{method:'POST',headers:JH,body:JSON.stringify({name,mimeType:FOLDER,...(at?{parents:[at]}:{})})})).json());
+  async function use(f){                                     /* 폴더를 바꾸면 이미 저장한 것도 옮김 */
+    const old=await find(has('flipback','folder'));await tag(f.id,'folder');for(const o of old)if(o.id!==f.id)await tag(o.id,null);dir=Promise.resolve(f);
+    const q=[...await find(has('flipback','paper')),...await find(has('flipback','pdf'))].filter(x=>!x.parents?.includes(f.id));
+    await Promise.all(Array.from({length:4},async()=>{for(let x;x=q.shift();)await gd(`drive/v3/files/${encodeURIComponent(x.id)}?`+new URLSearchParams({addParents:f.id,...(x.parents?.length?{removeParents:x.parents.join(',')}:{}),fields:'id'}),{method:'PATCH',headers:JH,body:'{}'})}))}
   const make=async(meta,blob)=>{   /* 이어 올리기 방식이라 큰 PDF도 됨 */
     const send=async()=>{const r=await gd('upload/drive/v3/files?uploadType=resumable&fields=id,headRevisionId',{method:'POST',headers:{...JH,'X-Upload-Content-Type':blob.type,'X-Upload-Content-Length':blob.size},body:JSON.stringify({...meta,parents:[await folder()]})});return(await gd(r.headers.get('Location'),{method:'PUT',headers:{'Content-Type':blob.type},body:blob})).json()};
     try{return await send()}catch(e){if(e?.status!==404)throw e;dir=null;return send()}};
@@ -456,19 +471,42 @@ function driveStore(){
     const q=[...fs],out=[];await Promise.all(Array.from({length:6},async()=>{for(let e;e=q.shift();)try{const v=await body(e[1].id,e[1].headRevisionId);out.push({id:e[0],data:()=>copy(v)})}catch(x){if(x?.code==='login')throw x;console.warn('drive',x)}}));
     return{docs:out.sort((a,b)=>b.data().seen-a.data().seen)}}
   return[{collection:()=>({doc,limit:n=>({get:()=>all(n)}),orderBy:()=>({limit:n=>({get:()=>all(n)})})})},
-    {upload:async(b,o)=>({id:(await make({name:o.name,appProperties:{flipback:'pdf'}},b)).id}),get:id=>gd('drive/v3/files/'+encodeURIComponent(id)+'?alt=media'),delete:trash}]}
+    {upload:async(b,o)=>({id:(await make({name:o.name,appProperties:{flipback:'pdf'}},b)).id}),get:id=>gd('drive/v3/files/'+encodeURIComponent(id)+'?alt=media'),delete:trash},{spot,folders,mkdir,use}]}
 let gUp=false,gT;const gUse=!self.claude&&!!GOOGLE.clientId;
-function gBtn(){if(!gUse)return;const on=mem.get('flip-gd'),b=$('gsave');b.hidden=false;b.title=t('gTip');b.textContent=t(!on?'gOn':token()?'gOff':'gGo');
+let gs=null;const store3=()=>gs=gs||driveStore();
+function gBtn(){if(!gUse)return;const on=mem.get('flip-gd'),b=$('gsave'),d=$('gdir');b.hidden=false;b.title=t('gTip');b.textContent=t(!on?'gOn':token()?'gOff':'gGo');
+  d.hidden=!on||!token()||!gBtn.dir;d.textContent='📁 '+(gBtn.dir||'');d.title=t('gpTip');
   clearTimeout(gT);if(on&&token())gT=setTimeout(gBtn,JSON.parse(sessionStorage.getItem(TK)).end-Date.now()+500)}
-function gStart(){gBtn();if(!mem.get('flip-gd')||!token())return;if(gUp){if(docKey!=='demo')attach();return}gUp=true;online(...driveStore())}
+const showDir=()=>store3()[2].spot().then(f=>{gBtn.dir=f.name;gBtn()}).catch(()=>{});
+/* 폴더 고르기. 처음에는 노트를 저장하는 폴더를 먼저 보여줌 */
+function pickDir(){return new Promise(async done=>{
+  const G=store3()[2],box=$('gpick'),root={id:'',name:t('gpRoot')};let path=[root],n=0;
+  let at=null;try{at=await G.spot()}catch{const k=mem.get('kh-drive')?.dir;if(k?.id)at={id:k.id,name:k.name}}
+  if(at)path=[root,at];$('tip').hidden=$('lib').hidden=$('drive').hidden=true;box.hidden=false;const nw=$('gnew');nw.hidden=true;
+  const end=v=>{n=-1;box.hidden=true;document.removeEventListener('keydown',esc,true);desk.focus();done(v)},esc=e=>{if(e.key==='Escape'&&!e.isComposing){e.preventDefault();e.stopPropagation();end(null)}};document.addEventListener('keydown',esc,true);
+  const text=x=>{const p=document.createElement('p');p.textContent=x;$('gls').replaceChildren(p)};
+  async function show(){
+    const id=++n,h=path[path.length-1];$('gok').disabled=!h.id;$('gok').textContent=h.id?t('gpOk')(h.name):t('gpPick');
+    $('gcr').replaceChildren(...path.flatMap((p,i)=>{const b=document.createElement('button');b.textContent=p.name;b.onclick=()=>{path=path.slice(0,i+1);show()};return i?['›',b]:[b]}));text(t('libload'));
+    try{const fs=(await G.folders(h.id)).sort((a,b)=>a.name.localeCompare(b.name,'ko',{numeric:true}));if(id!==n)return;if(!fs.length)return text(t('gpNone'));
+      $('gls').replaceChildren(...fs.map(f=>{const b=document.createElement('button');b.textContent='📁 '+f.name;b.onclick=()=>{path=[...path,f];show()};return b}))}
+    catch(e){if(id!==n)return;if(h===at&&e?.status===404){path=[root];return show()}console.warn('drive',e);text(t('gpErr')(e?.code||'?'))}}
+  $('gmk').onclick=()=>{nw.hidden=false;nw.value='';nw.placeholder=nw.ariaLabel=t('gpName');nw.focus()};
+  nw.onkeydown=async e=>{e.stopPropagation();if(e.key!=='Enter'||e.isComposing||nw.disabled||!nw.value.trim())return;nw.disabled=true;try{const f=await G.mkdir(nw.value.trim(),path[path.length-1].id);if(n<0)return;path=[...path,f];nw.hidden=true;await show();$('gok').focus()}catch(x){console.warn('drive',x);text(t('gpErr')(x?.code||'?'))}finally{nw.disabled=false}};
+  $('gno').onclick=()=>end(null);$('gok').onclick=()=>end(path[path.length-1]);show()})}
+async function changeDir(){const f=await pickDir();if(!f)return false;say(t('gMove'),true);await store3()[2].use(f);gBtn.dir=f.name;gBtn();say(t('gMoved')(f.name));return true}
+function gStart(){gBtn();if(!mem.get('flip-gd')||!token())return;if(gUp){if(docKey!=='demo')attach();return}gUp=true;showDir();const[d,a]=store3();online(d,a)}
 if(gUse){
-  Object.assign(TX,{s_ok:['Google Drive에 저장됨','Saved to Google Drive'],s_wait:['Drive 확인 중…','Checking Drive…'],s_part:['메모만 Drive에 저장됨','Only notes saved to Drive'],s_err:['아직 Drive에 저장 안 됨','Not saved to Drive yet'],
+  Object.assign(TX,{s_ok:['Drive에 저장됨','Saved to Drive'],s_wait:['Drive 확인 중…','Checking Drive…'],s_part:['메모만 Drive에 저장됨','Only notes saved to Drive'],s_err:['아직 Drive에 저장 안 됨','Not saved to Drive yet'],
     tipPc:['뒤에 열린 연습용 문서로 바로 해볼 수 있습니다. PDF를 이 창에 끌어다 놓으면 열리고, 메모와 함께 내 Google Drive에 저장됩니다.','Try it on the practice document behind this card. Drop a PDF on this window to open it. It is saved to your Google Drive with its notes.'],
     full100:['Google Drive 공간이 가득 찼습니다. Drive를 정리한 뒤 다시 시도해주세요.','Your Google Drive is full. Free some space and try again.']});
   $('gsave').onpointerenter=()=>{loadGis().catch(()=>{})};
   $('gsave').onclick=async()=>{
     if(mem.get('flip-gd')&&token()){if(dirty)await push();mem.set('flip-gd',0);unsub?.();unsub=ref=remote=null;ready=pushing=gUp=false;cdb=cas=null;clearTimeout(pushT);clearTimeout(posT);$('mine').hidden=$('lib').hidden=true;document.querySelector('#tip p').textContent=t('tipP');state('local');gBtn();return say(t('gStop'))}
-    try{await login();mem.set('flip-gd',1);gStart()}catch(e){console.warn(e);if(e?.code!=='popup_closed')say(t('gFail')(e?.code||e?.message||'?'))}};
+    if(!$('gpick').hidden)return;
+    try{await login();if(!mem.get('flip-gd'))try{await store3()[2].spot()}catch(e){if(e?.code!=='nofolder')throw e;if(!await changeDir())return}
+      mem.set('flip-gd',1);gStart()}catch(e){console.warn(e);if(e?.code!=='popup_closed')say(t('gFail')(e?.code||e?.message||'?'))}};
+  $('gdir').onclick=()=>{if($('gpick').hidden)changeDir().catch(e=>{console.warn(e);say(t('gFail')(e?.code||e?.message||'?'))})};
   addEventListener('storage',e=>{if(e.key===TK)e.newValue?gStart():gBtn()});
   gStart()}
 
@@ -521,7 +559,7 @@ $('open').onclick=()=>$('file').click();$('file').onchange=e=>{open(e.target.fil
 $('close').onclick=()=>{$('tip').hidden=true;desk.focus()};$('help').onclick=()=>$('tip').hidden=!$('tip').hidden;
 $('mark').onclick=finger;$('full').hidden=!document.fullscreenEnabled;$('full').onclick=()=>(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>say(t('nofull')));
 document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
-document.addEventListener('click',e=>{if(e.detail&&e.target.closest('header button:not(#gdrive,#open,#mine)'))desk.focus()});
+document.addEventListener('click',e=>{if(e.detail&&e.target.closest('header button:not(#gdrive,#open,#mine,#gsave,#gdir)'))desk.focus()});
 let depth=0;addEventListener('dragenter',e=>{e.preventDefault();depth++;document.body.classList.add('drag')});addEventListener('dragleave',()=>{if(--depth<=0){depth=0;document.body.classList.remove('drag')}});
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();depth=0;document.body.classList.remove('drag');window.focus();const f=e.dataTransfer.files[0];f?open(f):say(t('noread'))});
 let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{hi.clear();show(shown)},80)}).observe($('wrap'));

@@ -12,7 +12,7 @@ A PDF viewer that skims like a printed paper. Hold **Space** and move the mouse 
 
 ## Saving to your Google Drive (optional)
 
-`Save to Drive` keeps the PDFs you open and their notes in the `Flipback` folder of your own Google Drive, and `My papers` continues them on another computer. Only people who press the button sign in, and only files made by this app (`drive.file`) are accessed. A sign-in lasts about an hour; after that, press `Resume Drive`.
+`Save to Drive` keeps the PDFs you open and their notes in the folder you choose in your own Google Drive, and `My papers` continues them on another computer. Only people who press the button sign in, and only files made by this app (`drive.file`) are accessed. A sign-in lasts about an hour; after that, press `Resume Drive`.
 
 On your own site, enable the Google Drive API in Google Cloud Console, create an OAuth client ID (web application) and put it in `GOOGLE.clientId` in `index.html`. While it is empty the button stays hidden. The API key below is not needed for this.
 
