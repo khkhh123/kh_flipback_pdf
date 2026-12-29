@@ -97,7 +97,7 @@ mine:['내 논문','My papers'],tipPc:['뒤에 열린 연습용 문서로 바로
 gOn:['Drive 저장 켜기','Save to Drive'],gGo:['Drive 이어서 저장','Resume Drive'],gOff:['Drive 끄기','Turn off Drive'],gFail:[c=>`Google Drive에 연결하지 못했습니다 (${c}).`,c=>`Could not connect to Google Drive (${c}).`],gTip:['논문 PDF와 메모를 내 Google Drive에 저장하고, 다른 컴퓨터에서 이어 봅니다. 이 앱이 만든 파일에만 접근합니다.','Keeps your PDFs and notes in your own Google Drive, to continue on other computers. Only files made by this app are accessed.'],gpH:['Drive에서 PDF를 저장할 폴더','Drive folder for your PDFs'],gpNew:['새 폴더','New folder'],gpNo:['취소','Cancel'],gpName:['새 폴더 이름을 쓰고 Enter','Name of the new folder, then Enter'],gpRoot:['내 드라이브','My Drive'],gpOk:[n=>`'${n}'에 저장`,n=>`Save in '${n}'`],gpPick:['폴더를 고르세요','Choose a folder'],gpNone:['이 안에 폴더가 없습니다. 이 앱으로 만든 폴더만 보입니다.','No folders in here. Only folders made with this app are shown.'],gpErr:[c=>`폴더를 불러오지 못했습니다 (${c}).`,c=>`Could not load folders (${c}).`],gpTip:['저장할 폴더 바꾸기','Change the folder'],gMove:['저장한 논문을 새 폴더로 옮기는 중…','Moving saved papers…'],gMoved:[n=>`이제 '${n}' 폴더에 저장합니다.`,n=>`Now saving in '${n}'.`],
 gStop:['Drive 저장을 껐습니다. Drive에 있는 파일은 그대로 있습니다.','Turned off. Files already in Drive stay there.'],
 s_local:['이 기기에만 저장','Saved on this device only'],s_wait:['온라인 확인 중…','Checking online…'],s_save:['저장 중…','Saving…'],s_up:['PDF 올리는 중…','Uploading PDF…'],s_ok:['온라인에 저장됨','Saved online'],s_part:['메모만 온라인에 저장됨','Only notes saved online'],s_err:['아직 온라인에 저장 안 됨','Not saved online yet'],
-big32:['32MB가 넘는 PDF는 올릴 수 없습니다. 메모만 온라인에 저장합니다.','PDFs over 32 MB cannot be uploaded. Only the notes are saved online.'],full100:['온라인 저장 공간이 가득 찼습니다. 내 논문에서 안 보는 논문을 지워주세요.','Online storage is full. Delete papers you no longer need from My papers.'],upfail:['PDF를 올리지 못했습니다. 메모는 저장됩니다. 논문을 다시 열면 한 번 더 시도합니다.','The PDF was not uploaded. Notes are saved. Open the paper again to retry.'],getfail:['저장된 PDF를 받지 못했습니다. 다시 시도해주세요.','The saved PDF did not load. Try again.'],
+big32:['32MB가 넘는 PDF는 올릴 수 없습니다. 메모만 온라인에 저장합니다.','PDFs over 32 MB cannot be uploaded. Only the notes are saved online.'],full100:['온라인 저장 공간이 가득 찼습니다. 내 논문에서 안 보는 논문을 지워주세요.','Online storage is full. Delete papers you no longer need from My papers.'],upfail:['PDF를 올리지 못했습니다. 메모는 저장됩니다. 논문을 다시 열면 한 번 더 시도합니다.','The PDF was not uploaded. Notes are saved. Open the paper again to retry.'],needPdf:[n=>`이 노트의 PDF(${n})가 저장된 논문에 없습니다. PDF 파일을 열면 이어집니다.`,n=>`The PDF of this note (${n}) is not among your saved papers. Open the file to continue.`],getfail:['저장된 PDF를 받지 못했습니다. 다시 시도해주세요.','The saved PDF did not load. Try again.'],
 one:['한 쪽','One page'],two:['두 쪽','Two pages'],width:['폭 맞춤','Fit width'],mark:['손가락 끼우기','Keep a finger here'],full:['전체 화면','Full screen'],help:['사용법','How to'],open:['PDF 열기','Open PDF'],drive:['Drive에서 열기','Open from Drive'],
 demo:['연습용 문서','Practice document'],demoP:['Fig. 3은 13쪽에 있습니다. Space를 누른 채 찾아보세요.','Fig. 3 is on page 13. Hold Space and find it.'],
 tipH:['Space를 누른 채 마우스를 좌우로','Hold Space, move the mouse sideways'],tipP:['뒤에 열린 연습용 문서로 바로 해볼 수 있습니다. PDF는 이 창에 끌어다 놓으면 열리고, 서버로 올라가지 않습니다.','Try it on the practice document behind this card. Drop a PDF on this window to open it. It is never uploaded.'],close:['닫고 해보기','Close and try'],dclose:['닫기','Close'],drop:['여기에 놓으면 열립니다','Drop to open'],
@@ -328,9 +328,9 @@ async function open(f,quiet){
     const buf=await f.arrayBuffer().catch(()=>{throw Error('noread')}),L=await load(),doc=await L.getDocument({data:buf,CMapReaderFactory:CMaps,useWorkerFetch:false,useSystemFonts:true,isEvalSupported:false}).promise;
     const sizes=[];for(let i=1;i<=doc.numPages;i++){const v=(await doc.getPage(i)).getViewport({scale:1});sizes.push([v.width,v.height]);if(i%25===0)say(`${t('opening')} ${i}/${doc.numPages}`,true)}
     if(id!==opening){doc.destroy();return}
-    use({n:doc.numPages,sizes,close:()=>doc.destroy(),title:()=>titleOf(doc),async render(i,c,s,ox=0,oy=0){const p=await doc.getPage(i+1);await p.render({canvasContext:c.getContext('2d'),viewport:p.getViewport({scale:s,offsetX:ox,offsetY:oy})}).promise}},f.name,f.name+':'+f.size);file=f;attach();
+    use({n:doc.numPages,sizes,close:()=>doc.destroy(),title:()=>titleOf(doc),async render(i,c,s,ox=0,oy=0){const p=await doc.getPage(i+1);await p.render({canvasContext:c.getContext('2d'),viewport:p.getViewport({scale:s,offsetX:ox,offsetY:oy})}).promise}},f.name,f.name+':'+f.size);file=f;attach();tellNote(quiet||asked,doc);asked=false;
     say('');$('tip').hidden=$('lib').hidden=true;desk.focus();if(!quiet)store(f)
-  }catch(e){console.warn(e);if(id===opening)say(t(e.name==='PasswordException'?'pw':['lib','noread'].includes(e.message)?e.message:'bad'))}}
+  }catch(e){console.warn(e);asked=false;if(id===opening)say(t(e.name==='PasswordException'?'pw':['lib','noread'].includes(e.message)?e.message:'bad'))}}
 /* 마지막 파일은 이 브라우저에만 보관 */
 const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('flip',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
 async function store(f){try{(await db()).transaction('f','readwrite').objectStore('f').put(f,'last')}catch{}}
@@ -389,6 +389,20 @@ async function upload(r,f,key){
   catch(e){console.warn(e);if(ref===r)say(t(['quota_or_state','quota_exceeded'].includes(e?.code)?'full100':'upfail'))}
   uploading.delete(key);if(ref===r)rest()}
 for(const ev of['pagehide','visibilitychange'])document.addEventListener(ev,()=>{if(document.hidden){push();if(!dirty&&ref&&ready&&!pushing)pushPos()}});
+/* ---------- 옆의 노트와 짝 ----------
+   나란히 띄운 페이지에서, 어떤 논문을 열었는지 알리고 노트가 청하는 논문을 연다 */
+let asked=false,out=null,heardN=new Set();
+const nid=()=>Math.random().toString(36).slice(2),tell=m=>{if(out&&docKey!=='demo')try{out({kh:1,from:'pdf',n:nid(),key:docKey,name:$('name').textContent,...m})}catch(e){console.warn('pair',e)}};
+async function tellNote(auto,doc){if(!out)return;const k=docKey;tell({auto:!!auto});const title=await titleOf(doc);if(title&&k===docKey)tell({auto:true,title})}
+async function heard(m){
+  if(!m||m.kh!==1||m.from!=='note'||heardN.has(m.n))return;heardN.add(m.n);if(m.hello)return tell({auto:true});
+  const k=m.open?.key;if(typeof k!=='string'||k===docKey)return;const name=String(m.open.name||'').slice(0,200);
+  if(cdb)try{const v=(await cdb.collection('papers').limit(500).get()).docs.find(x=>x.id===rowId(k))?.data();if(v?.asset){asked=true;return fromCloud(v)}}catch(e){console.warn(e)}
+  say(t('needPdf')(name))}
+(async()=>{
+  if(self.claude?.use){const e=await self.claude.use('embed').catch(()=>null);if(!e?.emit)return;const i=typeof e.input==='function'?e.input():e.input;if(i==null)return;out=m=>e.emit(m);const all=v=>(Array.isArray(v?.msgs)?v.msgs:[]).forEach(heard);e.onInput?.(all);all(i)}
+  else{if(parent===self)return;try{if(parent.location.origin!==location.origin)return}catch{return}out=m=>parent.postMessage(m,location.origin);addEventListener('message',e=>{if(e.source===parent&&e.origin===location.origin)heard(e.data)})}
+  tell({auto:true})})();
 /* 내 논문 */
 function tipText(){if(cdb)document.querySelector('#tip p').textContent=t('tipPc')}
 async function library(){
