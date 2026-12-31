@@ -37,7 +37,7 @@ header button:hover{background:var(--bg)}header button[aria-pressed=true]{backgr
 <button id="mark" data-t="mark"></button><button id="full" data-t="full"></button><button id="help" data-t="help"></button><button id="lang">EN</button><button id="open" data-t="open"></button>
 <input id="file" type="file" accept="application/pdf,.pdf" hidden></header>
 <style>
-#desk{flex:1;position:relative;overflow:auto;scrollbar-gutter:stable both-edges;display:flex;padding:14px 32px;outline:0}@media(max-width:700px){#hint{display:none}}@media(max-width:900px){#tabs .note:hover,#tabs .note.ed{max-width:60vw}}
+#desk{flex:1;position:relative;overflow:auto;scrollbar-gutter:stable both-edges;display:flex;padding:14px 32px;outline:0}@media(max-width:830px){#desk{padding:14px;scrollbar-width:thin}}@media(max-width:700px){#hint{display:none}}@media(max-width:900px){#tabs .note:hover,#tabs .note.ed{max-width:60vw}}
 #desk.hold{cursor:ew-resize}#desk.big{cursor:grab}#desk.big.hold{cursor:move}
 #book{margin:auto;position:relative;flex:none}
 #lens{position:absolute;pointer-events:none}#page{display:block;background:#fff;box-shadow:0 2px 10px #0004}
@@ -104,7 +104,7 @@ tipH:['Space를 누른 채 마우스를 좌우로','Hold Space, move the mouse s
 home:[p=>`놓으면 ${p}쪽으로, 클릭하면 여기에 머묾`,p=>`Release: back to ${p}. Click: stay here`],prep:[(a,b)=>`페이지 준비 중 ${a}/${b}`,(a,b)=>`Preparing pages ${a}/${b}`],back:[p=>`Backspace: ${p}쪽으로 돌아가기`,p=>`Backspace: return to page ${p}`],idle:['Space를 누른 채 좌우로 움직이면 훑어보기','Hold Space and move sideways to skim'],
 nine:['손가락은 9개까지 끼울 수 있습니다.','You can keep up to 9 fingers.'],opening:['여는 중…','Opening…'],pw:['암호가 걸린 PDF는 열 수 없습니다. 암호를 푼 파일로 다시 열어주세요.','This PDF has a password. Open an unlocked copy.'],lib:['PDF 엔진을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어주세요.','The PDF engine did not load. Check your connection and open the file again.'],bad:['이 파일을 열 수 없습니다. 손상되지 않은 PDF인지 확인해주세요.','This file could not be opened. Check that it is an undamaged PDF.'],memo:['메모','Note'],memoTip:['쪽 위나 아래 띠로 끌어다 놓기','Drag onto a page or the strip'],copyN:[n=>`메모 ${n}개 복사`,n=>`Copy ${n} notes`],copied:['메모를 복사했습니다.','Notes copied.'],nocopy:['복사하지 못했습니다.','Could not copy.'],gone:['메모를 지웠습니다.','Note deleted.'],undo:['되돌리기','Undo'],nosave:['메모를 저장하지 못했습니다. 브라우저 저장 공간을 확인해주세요.','Notes could not be saved. Check browser storage.'],ph:['메모','Note'],pg:[p=>`${p}쪽`,p=>`Page ${p}`],noread:['브라우저가 이 파일을 읽지 못했습니다. 다운로드 폴더처럼 홈 안의 일반 폴더로 복사한 뒤 다시 열어주세요.','The browser could not read this file. Copy it to an ordinary folder in your home, such as Downloads, and open it again.'],nofull:['여기서는 전체 화면을 쓸 수 없습니다.','Full screen is not available here.'],
 q:['논문 제목, 내용, 파일 이름으로 찾고 Enter','Title, text or file name, then Enter'],listing:['목록을 불러오는 중…','Loading files…'],none:['맞는 PDF가 없습니다.','No matching PDFs.'],big:['이 파일은 커서 바로 가져올 수 없습니다. 내려받은 뒤 이 창에 끌어다 놓아주세요.','This file is too large to open directly. Download it, then drop it on this window.'],fail:[c=>`Drive에서 파일을 받지 못했습니다 (${c}). 다시 누르거나, 내려받아 끌어다 놓아주세요.`,c=>`Drive did not return the file (${c}). Try again, or download it and drop it here.`],dl:['PDF 내려받기','Download PDF'],again:['목록으로','Back to list'],large:['큰 파일: 내려받기','Large: download'],derr:['Drive에 연결하지 못했습니다. Claude에 Google Drive가 연결되어 있고 접근을 허용했는지 확인해주세요.','Could not reach Drive. Check that Google Drive is connected and allowed.'],dbig:['Drive에서 이 파일을 받지 못했습니다. 큰 파일은 PC로 내려받은 뒤 끌어다 놓아주세요.','Drive did not return this file. For large files, download it and drop it here.']};
-const KEYS=[[['Space 누른 채 이동','페이지를 후루룩 넘김 (휠도 가능)'],['Hold Space + move','Riffle through pages (wheel works too)']],[['확대했을 때 Space+위아래','쪽 안에서 위아래로 잠깐 이동, Shift를 같이 누르면 전체 보기'],['Zoomed: Space + up/down','Look up or down the page; add Shift to see it whole']],[['Space 떼기','읽던 곳으로 돌아옴'],['Release Space','Return to where you were']],[['누른 채 클릭','그 페이지에 머묾'],['Click while holding','Stay on that page']],[['Backspace','머물기 전 자리로 돌아감'],['Backspace','Go back to the previous spot']],[['← → 또는 휠','한 장씩 넘김'],['← → or wheel','Turn one page']],[['Ctrl+휠, + −','확대 / 축소, 0은 원래 크기'],['Ctrl+wheel, + −','Zoom, 0 resets']],[['더블클릭','그 자리를 2배로, 다시 누르면 원래대로'],['Double-click','Zoom 2× there, again to reset']],[['F','이 페이지에 손가락 끼우기 / 빼기'],['F','Keep / remove a finger here']],[['1~9 누른 채','끼워둔 페이지 보기, 떼면 돌아옴'],['Hold 1–9','See that finger’s page, release to return']],[['메모지 끌어다 놓기','아래 띠에 꽂거나 종이 위에 붙이기, 누르면 쓰기'],['Drag the note pad','Stick it on the strip or on the paper, click to write']],[['아래 띠','누르고 끌면 훑어보기, 짧게 누르면 이동'],['Bottom strip','Drag to skim, tap to jump']]];
+const KEYS=[[['Space 누른 채 이동','페이지를 후루룩 넘김 (휠도 가능)'],['Hold Space + move','Riffle through pages (wheel works too)']],[['확대했을 때 Space+위아래','쪽 안에서 위아래로 잠깐 이동, Shift를 같이 누르면 전체 보기'],['Zoomed: Space + up/down','Look up or down the page; add Shift to see it whole']],[['Space 떼기','읽던 곳으로 돌아옴'],['Release Space','Return to where you were']],[['누른 채 클릭','그 페이지에 머묾'],['Click while holding','Stay on that page']],[['Backspace','머물기 전 자리로 돌아감'],['Backspace','Go back to the previous spot']],[['← → 또는 휠','한 장씩 넘김'],['← → or wheel','Turn one page']],[['Ctrl+휠, + −','확대 / 축소, 0은 원래 크기'],['Ctrl+wheel, + −','Zoom, 0 resets']],[['더블클릭','그 자리를 2배로, 다시 누르면 원래대로'],['Double-click','Zoom 2× there, again to reset']],[['F','이 페이지에 손가락 끼우기 / 빼기'],['F','Keep / remove a finger here']],[['1~9 누른 채','끼워둔 페이지 보기, 떼면 돌아옴'],['Hold 1–9','See that finger’s page, release to return']],[['메모지 끌어다 놓기','아래 띠에 꽂거나 종이 위에 붙이기, 누르면 쓰기'],['Drag the note pad','Stick it on the strip or on the paper, click to write']],[['아래 띠','누르고 끌면 훑어보기, 짧게 누르면 이동'],['Bottom strip','Drag to skim, tap to jump']],[['Ctrl+\\','노트와 나란히 볼 때: PDF만 크게, 다시 누르면 원래대로'],['Ctrl+\\','Beside the notes: PDF only, and back']]];
 let lang=0;const t=k=>TX[k][lang];
 const CDN='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mem={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}};
@@ -125,10 +125,12 @@ const demo={n:16,sizes:Array(16).fill([595,842]),async render(i,c,s,ox=0,oy=0){
 
 const align=p=>{p=clamp(p,0,src.n-1);return mode==='two'?p-p%2:p};
 const step=()=>mode==='two'?2:1,dpr=()=>devicePixelRatio||1;
+/* 좁은 화면(노트북에서 반쪽)에서는 옆 여백을 줄임 */
+const pad=()=>desk.clientWidth<800?14:32;
 const set=p=>mode==='two'&&p+1<src.n?[p,p+1]:[p];
 function layout(p){
   const peek=hold?.fit;
-  const ps=set(p),W=desk.clientWidth-64,H=desk.clientHeight-28,w=ps.reduce((a,i)=>a+src.sizes[i][0],0),h=Math.max(...ps.map(i=>src.sizes[i][1]));
+  const ps=set(p),W=desk.clientWidth-2*pad(),H=desk.clientHeight-28,w=ps.reduce((a,i)=>a+src.sizes[i][0],0),h=Math.max(...ps.map(i=>src.sizes[i][1]));
   const wide=mode==='width'&&!peek,s=Math.max(.05,wide?Math.min(W,1200)/w:Math.min(W/w,H/h))*(peek?1:zoom);
   return{ps,w,h,s,d:Math.min(dpr(),Math.sqrt(24e6/(w*h*s*s)))}}
 const key=(p,s)=>p+'@'+Math.round(s*1000);
@@ -140,7 +142,7 @@ function show(p){
     if(im&&im.width===iw&&im.height===ih)cx.drawImage(im,x,0);else if(im)cx.drawImage(im,x,0,iw,ih);else{cx.fillStyle='#8d8a84';cx.font=`${40*d}px sans-serif`;cx.textAlign='center';cx.fillText(i+1,x+a*s*d/2,ch/2)}
     x+=a*s*d;if(ps.length>1&&i===ps[0]){cx.fillStyle='#0002';cx.fillRect(x,0,d,ch)}}
   snap();lens();putNotes();
-  const th=n=>Math.min(24,n*Math.min(1,48/src.n))+'px';$('el').style.width=th(p);$('er').style.width=th(src.n-ps[ps.length-1]-1);
+  const th=n=>Math.min(pad()-6,24,n*Math.min(1,48/src.n))+'px';$('el').style.width=th(p);$('er').style.width=th(src.n-ps[ps.length-1]-1);
   bar(ps);pump()}
 /* 페이지 왼쪽 위를 실제 화면 픽셀에 맞춤. 어긋나면 글자가 번져 보임 */
 function snap(){const b=$('book'),r=dpr();b.style.left=b.style.top='0';const q=cv.getBoundingClientRect(),f=v=>(Math.round(v*r)-v*r)/r+'px';b.style.left=f(q.left);b.style.top=f(q.top)}
@@ -230,9 +232,13 @@ function end(stay,ratio=0){
   if(stay&&(p!==h.from||Math.abs(y-h.y)>20)){past.push({p:h.from,y:h.y});cur=p;show(p);if(h.fit)desk.scrollTop=tall()?ratio*desk.scrollHeight-desk.clientHeight/3:0;save()}
   else{cur=h.from;show(cur);desk.scrollLeft=h.left;desk.scrollTop=h.y}}
 function finger(){const k=marks.indexOf(cur);if(k>=0)marks.splice(k,1);else if(marks.length<9){marks.push(cur);COUNT.add('finger')}else return say(t('nine'));save();show(cur)}
+function paintMode(m){mode=m;document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
 function setMode(m){if(m!==mode)COUNT.add('mode_'+m);end();mode=m;mem.set('flip-mode',m);document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));hi.clear();cur=align(cur);show(cur);desk.scrollTop=0}
 
 let used=null;
+/* 노트와 나란히 띄운 페이지에서 Ctrl+\: 이쪽만 크게, 다시 누르면 반반 */
+let beside=null;try{if(parent!==self&&parent.location.origin===location.origin)beside=()=>parent.postMessage({kh:1,from:'pdf',n:newId(),wide:1},location.origin)}catch{}
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.code==='Backslash'&&beside){e.preventDefault();e.stopImmediatePropagation();beside()}},true);
 addEventListener('keydown',e=>{
   if(/INPUT|TEXTAREA/.test(e.target.tagName)){if(e.code==='Escape'){$('drive').hidden=true;desk.focus()}return}
   if(e.key==='Shift'){setFit(true);return}
@@ -331,7 +337,9 @@ function use(s,name,k){
   if(k!=='demo')COUNT.add('pdf');
   detach();
   end();if(zoom>1){zoom=1;$('z-fit').textContent='100%';desk.classList.remove('big')}gen++;const old=src;src=s;docKey=k;lo=[];hi.clear();past=[];$('name').textContent=name;$('name').title=name;
-  const touch=matchMedia('(pointer:coarse)').matches,[a,b]=s.sizes[0],px=Math.min((touch?25e6:70e6)/s.n,3.2e6),fit=Math.min((desk.clientWidth-64)/a,(desk.clientHeight-28)/b)*dpr();
+  const touch=matchMedia('(pointer:coarse)').matches,[a,b]=s.sizes[0],px=Math.min((touch?25e6:70e6)/s.n,3.2e6),fit=Math.min((desk.clientWidth-2*pad())/a,(desk.clientHeight-28)/b)*dpr();
+  /* 보기 방식을 고른 적이 없으면: 한 쪽이 다 보일 때 글자가 너무 작은 화면에서는 폭 맞춤으로 시작 */
+  if(!mem.get('flip-mode'))paintMode(fit/dpr()<.85?'width':'one');
   loScale=Math.max(.1,Math.min(Math.sqrt(px/(a*b)),fit));
   const m=mem.get('flip-pos:'+k);marks=(m?.marks||[]).filter(i=>i<s.n);notes=(m?.notes||[]).filter(n=>n.p<s.n).map(n=>n.s==null?{...n,s:n.x===.93?1:0}:n);base=m?.base||0;dirty=!!m?.dirty;seen=m?.seen||0;for(const n of notes)n.id||=newId();sig=content();els.clear();nver++;countNotes();strip.replaceChildren(...Array.from({length:s.n},()=>document.createElement('i')));
   cur=align(m?.p||0);show(cur);desk.scrollTop=0;old?.close?.();$('sync').textContent=''}
@@ -584,7 +592,7 @@ document.addEventListener('click',e=>{if(e.detail&&e.target.closest('header butt
 let depth=0;addEventListener('dragenter',e=>{e.preventDefault();depth++;document.body.classList.add('drag')});addEventListener('dragleave',()=>{if(--depth<=0){depth=0;document.body.classList.remove('drag')}});
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();depth=0;document.body.classList.remove('drag');window.focus();const f=e.dataTransfer.files[0];f?open(f):say(t('noread'))});
 let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{hi.clear();show(shown)},80)}).observe($('wrap'));
-setLang(mem.get('flip-lang')??(/^ko/i.test(navigator.language)?0:1));setMode(mode);restore();load().catch(()=>{});
+setLang(mem.get('flip-lang')??(/^ko/i.test(navigator.language)?0:1));paintMode(mode);cur=align(cur);show(cur);restore();load().catch(()=>{});
 }
 </script><script>
 /* On a phone the page is far too narrow to use, so say what it is and show it moving instead. Not in the Android app, claude.ai or a frame */
