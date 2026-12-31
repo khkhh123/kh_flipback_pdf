@@ -8,6 +8,8 @@ A PDF viewer you flip through like a printed paper. **Let go, and you are back o
 
 **[Try it now](https://khkhh123.github.io/kh_flipback_pdf/)** · **[With notes beside it](https://khkhh123.github.io/kh_notebook/desk/)** · Need a PDF to test with? [Sample paper](docs/sample-paper.pdf)
 
+> **Made for a computer.** The layout is designed for a wide 16:9 monitor (1920×1080 or larger). A phone screen is too narrow to use it properly, so watch the demo above and open it on a computer.
+
 Nothing to install and no sign-up. Your PDF is not uploaded to a server; it opens in your own browser.
 
 ## Why it exists
