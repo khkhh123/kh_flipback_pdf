@@ -6,7 +6,9 @@ A PDF viewer you flip through like a printed paper. **Let go, and you are back o
 
 ![Holding Space to riffle through pages, then returning to the page being read](docs/skim_en.gif)
 
-**[Try it now](https://khkhh123.github.io/kh_flipback_pdf/)** · **[With notes beside it](https://khkhh123.github.io/kh_notebook/desk/)** · Need a PDF to test with? [Sample paper](docs/sample-paper.pdf)
+**[Try it now](https://khkhh123.github.io/kh_flipback_pdf/)** · **[With notes beside it](https://khkhh123.github.io/kh_notebook/tree/)** · Need a PDF to test with? [Sample paper](docs/sample-paper.pdf)
+
+> **Best used with notes.** Take notes as you read and tie them to the place in the paper: **[kh_notebook](https://github.com/khkhh123/kh_notebook)**
 
 > **Made for a computer.** The layout is designed for a wide 16:9 monitor (1920×1080 or larger). A phone screen is too narrow to use it properly, so watch the demo above and open it on a computer.
 
@@ -28,7 +30,7 @@ Reading a paper on a monitor, you scroll down to glance at a figure or an equati
 ## Try it
 
 - **Viewer only:** https://khkhh123.github.io/kh_flipback_pdf/
-- **With notes beside it:** https://khkhh123.github.io/kh_notebook/desk/ (the outline notebook [kh_notebook](https://github.com/khkhh123/kh_notebook) on the left)
+- **With notes beside it:** https://khkhh123.github.io/kh_notebook/tree/ (the notebook [kh_notebook](https://github.com/khkhh123/kh_notebook) on the left; words in a note can link to a sentence or figure in the paper)
 
 Drop a PDF on the page, hold `Space` and move the mouse sideways. Everything else is below.
 

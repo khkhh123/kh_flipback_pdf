@@ -6,7 +6,9 @@
 
 ![Space를 누른 채 페이지를 넘겨 보고, 떼면 읽던 쪽으로 돌아오는 모습](docs/skim_ko.gif)
 
-**[바로 써 보기](https://khkhh123.github.io/kh_flipback_pdf/)** · **[노트와 나란히 쓰기](https://khkhh123.github.io/kh_notebook/desk/)** · 시험용 PDF가 필요하면 [예시 논문](docs/sample-paper.pdf)
+**[바로 써 보기](https://khkhh123.github.io/kh_flipback_pdf/)** · **[노트와 함께 쓰기](https://khkhh123.github.io/kh_notebook/tree/)** · 시험용 PDF가 필요하면 [예시 논문](docs/sample-paper.pdf)
+
+> **노트와 함께 쓰는 것을 권합니다.** 논문을 읽으며 정리하고, 메모를 논문의 그 자리에 연결할 수 있습니다: **[kh_notebook](https://github.com/khkhh123/kh_notebook)**
 
 > **PC용입니다.** 가로로 넓은 16:9 모니터(1920×1080 이상)에서 쓰는 것을 기준으로 만들었습니다. 휴대폰에서는 화면이 좁아 제대로 쓰기 어려우니, 위 영상으로 먼저 보시고 PC에서 열어 주세요.
 
@@ -28,7 +30,7 @@
 ## 써 보기
 
 - **뷰어만:** https://khkhh123.github.io/kh_flipback_pdf/
-- **노트와 나란히:** https://khkhh123.github.io/kh_notebook/desk/ (왼쪽에 개조식 노트 [kh_notebook](https://github.com/khkhh123/kh_notebook))
+- **노트와 함께:** https://khkhh123.github.io/kh_notebook/tree/ (왼쪽에 노트 [kh_notebook](https://github.com/khkhh123/kh_notebook). 노트의 글자를 논문의 문장이나 그림에 연결할 수 있음)
 
 PDF를 끌어다 놓고, `Space`를 누른 채 마우스를 옆으로 움직여 보세요. 나머지는 아래에 있습니다.
 
