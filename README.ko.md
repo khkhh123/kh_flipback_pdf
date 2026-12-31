@@ -23,8 +23,6 @@
 | 자주 보는 쪽 | 책갈피 목록에서 고름 | 손가락 끼우기: `F`로 끼우고 `1`~`9`를 누르는 동안 보임 |
 | 쪽에 붙이는 메모 | 쪽을 열어야 보임 | 쪽 뒤로 삐져나와 어디서나 보임 |
 
-형광펜으로 칠하거나 PDF 파일 자체를 고치는 기능은 없습니다. 메모도 PDF 파일 안에는 들어가지 않습니다.
-
 ## 써 보기
 
 - **뷰어만:** https://khkhh123.github.io/kh_flipback_pdf/
@@ -66,7 +64,7 @@ PDF를 끌어다 놓고, `Space`를 누른 채 마우스를 옆으로 움직여 
 
 ## 개인정보
 
-[개인정보처리방침](https://khkhh123.github.io/kh_notebook/privacy.html)
+[개인정보처리방침](https://khkhh123.github.io/kh_notebook/privacy.html) · 기능별 사용 횟수를 익명으로 세며, 앱에서 끌 수 있습니다.
 
 ## 라이선스
 

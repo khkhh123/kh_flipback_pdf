@@ -23,8 +23,6 @@ Reading a paper on a monitor, you scroll down to glance at a figure or an equati
 | Pages you keep returning to | Pick from a bookmark list | Finger bookmarks: `F` to set, hold `1`–`9` to look |
 | Notes on a page | Seen only when that page is open | They stick out from behind the page, always in view |
 
-There is no highlighter and no editing of the PDF itself. Notes are not written into the PDF file either.
-
 ## Try it
 
 - **Viewer only:** https://khkhh123.github.io/kh_flipback_pdf/
@@ -66,7 +64,7 @@ The "Open from Drive" button is hidden until you set it up. Visitors are asked f
 
 ## Privacy
 
-[Privacy policy](https://khkhh123.github.io/kh_notebook/privacy.html)
+[Privacy policy](https://khkhh123.github.io/kh_notebook/privacy.html) · Feature use is counted anonymously and can be turned off in the app.
 
 ## License
 
