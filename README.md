@@ -8,7 +8,7 @@ A PDF viewer you flip through like a printed paper. **Let go, and you are back o
 
 **[Try it now](https://khkhh123.github.io/kh_flipback_pdf/)** · **[With notes beside it](https://khkhh123.github.io/kh_notebook/tree/)** · Need a PDF to test with? [Sample paper](docs/sample-paper.pdf)
 
-> **Best used with notes.** Take notes as you read and tie them to the place in the paper: **[kh_notebook](https://github.com/khkhh123/kh_notebook)**
+> **Best used with notes.** Take notes as you read and tie them to the place in the paper: **[First Author](https://github.com/khkhh123/kh_notebook)**
 
 > **Made for a computer.** The layout is designed for a wide 16:9 monitor (1920×1080 or larger). A phone screen is too narrow to use it properly, so watch the demo above and open it on a computer.
 
