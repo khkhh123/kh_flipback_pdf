@@ -412,7 +412,7 @@ function resume(){const p=pending;if(!p)return;if(p.key===docKey){pending=null;l
 /* 열기 */
 function say(m,stay,undo){$('msg').textContent=m;$('msg').hidden=!m;if(undo){const b=document.createElement('button');b.textContent=t('undo');b.style.marginLeft='10px';b.onclick=()=>{undo();say('')};$('msg').append(b)}clearTimeout(say.t);if(m&&!stay)say.t=setTimeout(()=>$('msg').hidden=true,5000)}
 function use(s,name,k){
-  if(k!=='demo')COUNT.add(k.startsWith('sample-paper.pdf:')?'sample':'pdf');
+  if(k!=='demo'&&!k.startsWith('sample-paper.pdf:'))COUNT.add('pdf');
   detach();
   end();if(zoom>1){zoom=1;$('z-fit').textContent='100%';desk.classList.remove('big')}gen++;const old=src;src=s;docKey=k;lo=[];hi.clear();past=[];$('name').textContent=name;$('name').title=name;
   const touch=matchMedia('(pointer:coarse)').matches,[a,b]=s.sizes[0],px=Math.min((touch?25e6:70e6)/s.n,3.2e6),fit=Math.min((desk.clientWidth-2*pad())/a,(desk.clientHeight-28)/b)*dpr();
@@ -512,7 +512,7 @@ async function heard(m){
 function tipText(){const e=$('tip'),h=e.classList.contains('hi');e.querySelector('h2').textContent=t(h?'hiH':'tipH');e.querySelector('p').textContent=t((h?'hiP':'tipP')+(cdb?'c':''));$('close').textContent=t(h&&!$('sample').hidden?'dclose':'close')}
 /* The sample paper lies next to the app on its own site only */
 const SAMPLE='docs/sample-paper.pdf';$('sample').hidden=!/^https?:$/.test(location.protocol)||!!window.claude||!!window.Capacitor;
-async function sample(){say(t('opening'),true);try{const r=await fetch(SAMPLE);if(!r.ok)throw 0;await open(new File([await r.blob()],'sample-paper.pdf',{type:'application/pdf'}));if(docKey.startsWith('sample-paper.pdf:')){say(t('sampOk'),true);say.t=setTimeout(()=>$('msg').hidden=true,12000)}}catch(e){say(t('sampNo'))}}
+async function sample(){COUNT.add('sample');say(t('opening'),true);try{const r=await fetch(SAMPLE);if(!r.ok)throw 0;await open(new File([await r.blob()],'sample-paper.pdf',{type:'application/pdf'}));if(docKey.startsWith('sample-paper.pdf:')){say(t('sampOk'),true);say.t=setTimeout(()=>$('msg').hidden=true,12000)}}catch(e){say(t('sampNo'))}}
 async function library(){
   $('tip').hidden=$('drive').hidden=true;$('lib').hidden=false;$('libp').textContent=t('libload');$('papers').replaceChildren();
   let q;try{q=await cdb.collection('papers').orderBy('seen','desc').limit(500).get()}catch(e){console.warn(e);$('libp').textContent=t('liberr');return}
