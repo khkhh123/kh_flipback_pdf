@@ -6,7 +6,7 @@ A PDF viewer you flip through like a printed paper. **Let go, and you are back o
 
 ![Holding Space to riffle through pages, then returning to the page being read](docs/skim_en.gif)
 
-**[Try it now](https://khkhh123.github.io/kh_flipback_pdf/)** · **[With notes beside it](https://khkhh123.github.io/kh_notebook/tree/)** · Need a PDF to test with? [Sample paper](docs/sample-paper.pdf)
+**[Try it now](https://khkhh123.github.io/kh_flipback_pdf/)** · **[With notes beside it](https://khkhh123.github.io/first-author-note/)** · Need a PDF to test with? [Sample paper](docs/sample-paper.pdf)
 
 > **Best used with notes.** Take notes as you read and tie them to the place in the paper: **[First Author](https://github.com/khkhh123/kh_notebook)**
 
@@ -30,7 +30,7 @@ Reading a paper on a monitor, you scroll down to glance at a figure or an equati
 ## Try it
 
 - **Viewer only:** https://khkhh123.github.io/kh_flipback_pdf/
-- **With notes beside it:** https://khkhh123.github.io/kh_notebook/tree/ (the notebook [kh_notebook](https://github.com/khkhh123/kh_notebook) on the left; words in a note can link to a sentence or figure in the paper)
+- **With notes beside it:** https://khkhh123.github.io/first-author-note/ (the notebook [kh_notebook](https://github.com/khkhh123/kh_notebook) on the left; words in a note can link to a sentence or figure in the paper)
 
 Drop a PDF on the page, hold `Space` and move the mouse sideways. Everything else is below.
 
