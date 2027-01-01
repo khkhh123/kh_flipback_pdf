@@ -583,7 +583,7 @@ async function picker(){
 $('gdrive').onclick=()=>{$('tip').hidden=$('lib').hidden=true;if(!mcp)return picker();$('drive').hidden=false;$('q').focus();list()};
 $('find').onsubmit=e=>{e.preventDefault();list()};$('dclose').onclick=()=>{$('drive').hidden=true;desk.focus()};
 function setLang(n){lang=n;document.documentElement.lang=n?'en':'ko';document.title=n?'Flipback':'Flipback';$('lang').textContent=n?'한국어':'EN';$('q').placeholder=t('q');$('pad').title=t('memoTip');countNotes();$('q').ariaLabel=t('q');$('wrap').dataset.drop=t('drop');
-  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelector('#tip .cnt')?.remove();$('close').before(COUNT.box('p',!!n));state(state.k);tipText();gBtn();$('keys').replaceChildren(...KEYS.flatMap(k=>k[n].map((x,i)=>{const e=document.createElement(i?'dd':'dt');e.textContent=x;return e})));
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelector('#tip .cnt')?.remove();$('allkeys').before(COUNT.box('p',!!n));state(state.k);tipText();gBtn();$('keys').replaceChildren(...KEYS.flatMap(k=>k[n].map((x,i)=>{const e=document.createElement(i?'dd':'dt');e.textContent=x;return e})));
   if(docKey==='demo')use(demo,t('demo'),'demo');else show(shown)}
 $('lang').onclick=()=>{setLang(lang?0:1);mem.set('flip-lang',lang)};
 $('z-in').onclick=()=>setZoom(zoom*1.25);$('z-out').onclick=()=>setZoom(zoom/1.25);$('z-fit').onclick=()=>setZoom(1);
